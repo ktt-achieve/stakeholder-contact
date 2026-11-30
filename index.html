@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ACHIEVE stakeholder contact check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF1F0; --surface:#FFFFFF; --ink:#16202B; --muted:#56616C; --line:#D3D9DC; --soft:#E4E8E9;
+  --ind:#3382d1; --pol:#d38729; --soc:#699545; --res:#7d54be; --gen:#5E636B; --plat:#be35a0;
+  --focus:#1F6FEB;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141A20; --surface:#1C242C; --ink:#E7ECEF; --muted:#A1ACB6; --line:#33404B; --soft:#26303A;
+    --ind:#7FA9D6; --pol:#E27A80; --soc:#7EC08D; --res:#D8AE5C; --gen:#A3A9B1;
+    --focus:#79A8FF; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141A20; --surface:#1C242C; --ink:#E7ECEF; --muted:#A1ACB6; --line:#33404B; --soft:#26303A;
+  --ind:#7FA9D6; --pol:#E27A80; --soc:#7EC08D; --res:#D8AE5C; --gen:#A3A9B1;
+  --focus:#79A8FF; color-scheme: dark;
+}
+:root{ box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+*,*::before,*::after{ box-sizing:inherit; }
+body{ margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Public Sans", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  font-size:15px; line-height:1.5; font-variant-numeric: tabular-nums; }
+button,input,select{ font:inherit; color:inherit; }
+:focus-visible{ outline:2px solid var(--focus); outline-offset:2px; }
+
+.wrap{ max-width:1320px; margin:0 auto; padding:28px 24px 64px; }
+header.top{ display:flex; flex-wrap:wrap; gap:12px 32px; align-items:flex-end; justify-content:space-between; margin-bottom:24px; }
+header.top h1{ font-size:clamp(24px,3.2vw,34px); line-height:1.1; margin:0; font-weight:800; letter-spacing:-0.02em; }
+header.top p{ margin:8px 0 0; color:var(--muted); max-width:62ch; }
+.startset{ font-size:13px; color:var(--muted); display:flex; gap:6px; align-items:center; }
+.startset select{ background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:4px 6px; }
+
+.layout{ display:grid; grid-template-columns: 260px minmax(0,1fr); gap:20px; align-items:start; }
+@media (max-width: 900px){ .layout{ grid-template-columns: 1fr; } }
+
+/* Picker */
+.picker{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; position:sticky; top:calc(12px + env(safe-area-inset-top,0px)); max-height:calc(100vh - 24px); overflow:hidden; display:flex; flex-direction:column; }
+#cats{ overflow:auto; flex:1 1 auto; min-height:0; }
+@media (max-width: 900px){ .picker{ position:static; max-height:none; display:block; overflow:visible; } #cats{ overflow:visible; } }
+.picker h2{ font-size:15px; margin:0 0 4px; font-weight:700; }
+.picker .hint{ font-size:13px; color:var(--muted); margin:0 0 12px; }
+.search{ width:100%; border:1px solid var(--line); background:var(--paper); border-radius:6px; padding:7px 10px; margin-bottom:12px; font-size:0.9em; }
+.cat{ border-top:1px solid var(--soft); padding:12px 0 6px; }
+.cat-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:8px; }
+.cat-name{ font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px; }
+.cat-name::before{ content:""; width:10px; height:10px; border-radius:2px; background:var(--c); }
+.linkbtn{ background:none; border:none; padding:0; color:var(--muted); font-size:12.5px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+.group{ margin:0 0 8px; }
+.chip{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:4px 11px; font-size:13.5px; cursor:pointer; text-align:left; }
+.chip:hover{ border-color:var(--c); }
+.chip[aria-pressed="true"]{ background:var(--c); border-color:var(--c); color:#fff; }
+:root[data-theme="dark"] .chip[aria-pressed="true"]{ color:#10161C; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .chip[aria-pressed="true"]{ color:#10161C; } }
+.chip .n{ font-size:11.5px; opacity:.75; }
+.orgs{ display:flex; flex-wrap:wrap; gap:4px; margin:5px 0 0 14px; padding-left:10px; border-left:2px solid var(--soft); }
+.chip.org{ font-size:12.5px; padding:2px 9px; }
+.picker .foot{ display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--soft); padding-top:12px; margin-top:6px; font-size:13px; color:var(--muted); }
+.picker .foot.top{ border-top:none; border-bottom:1px solid var(--soft); padding-top:0; padding-bottom:12px; margin-top:0; margin-bottom:12px; }
+
+/* Right side */
+.panel{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 18px 16px; margin-bottom:18px; }
+.sel-summary{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; min-height:28px; }
+.sel-summary .tag{ font-size:12.5px; border-radius:999px; padding:2px 8px 2px 10px; background:var(--soft); display:inline-flex; gap:6px; align-items:center; border-left:3px solid var(--c); }
+.sel-summary .tag button{ border:none; background:none; cursor:pointer; padding:0 2px; color:var(--muted); font-size:14px; line-height:1; }
+.count-line{ margin:14px 0 0; font-size:clamp(18px,2vw,22px); font-weight:700; letter-spacing:-0.01em; }
+.count-line small{ display:block; font-size:13.5px; font-weight:400; color:var(--muted); letter-spacing:0; margin-top:2px; }
+.controls{ display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:14px; font-size:13.5px; align-items:center; }
+.controls label{ display:inline-flex; gap:6px; align-items:center; }
+.presets{ margin-left:8px; display:inline-flex; gap:10px; }
+.fdates{ color:var(--muted); }
+.controls input[type=number]{ width:62px; border:1px solid var(--line); background:var(--paper); border-radius:6px; padding:3px 6px; }
+
+.dropdown{ position:relative; display:inline-block; }
+.dropdown-btn{ background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:5px 10px; cursor:pointer; font-size:13.5px; }
+.dropdown-btn::after{ content:" \25BE"; }
+.dropdown-btn:hover{ border-color:var(--muted); }
+.dropdown-btn.is-active{ border:1.5px solid var(--focus); color:var(--focus); font-weight:700; background:color-mix(in srgb, var(--focus) 10%, var(--surface)); padding:6px 12px; }
+.dropdown-btn.is-active:hover{ background:color-mix(in srgb, var(--focus) 18%, var(--surface)); }
+.dropdown-menu{ position:absolute; top:calc(100% + 4px); left:0; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:6px; min-width:280px; max-height:280px; z-index:10; box-shadow:0 8px 24px rgba(0,0,0,.18); }
+.dropdown-menu:not([hidden]){ display:flex; flex-direction:column; }
+.dropdown-list{ overflow:auto; flex:1 1 auto; min-height:0; }
+.dropdown-menu label{ display:flex; align-items:center; gap:8px; padding:5px 6px; border-radius:5px; font-size:13.5px; cursor:pointer; }
+.dropdown-menu label:hover{ background:var(--soft); }
+.dropdown-foot{ display:flex; justify-content:space-between; gap:8px; border-top:1px solid var(--soft); margin-top:4px; padding-top:6px; flex:none; }
+
+.filters h3, .tl h3, .list-h{ font-size:15px; margin:0 0 2px; font-weight:700; }
+.filters .controls{ margin-top:10px; }
+.tl .sub{ font-size:13px; color:var(--muted); margin:0 0 12px; }
+.scrollx{ overflow-x:hidden; }
+
+/* Timeline */
+.tl-body{ min-width:0; padding-right:14px; }
+.tl-axis{ display:grid; grid-template-columns: 68px 1fr; gap:8px; font-size:10px; color:var(--muted); margin-bottom:2px; }
+.tl-axis-label{ align-self:end; }
+.tl-axis-track{ position:relative; height:13px; }
+.tl-axis-track span{ position:absolute; top:0; transform:translateX(-50%); white-space:nowrap; }
+.tl-row{ display:grid; grid-template-columns: 68px 1fr; align-items:center; gap:8px; padding:3px 0; border-bottom:1px solid var(--soft); cursor:pointer; }
+.tl-row:hover .tl-id{ text-decoration:underline; }
+.tl-id{ font-size:11.5px; font-weight:700; white-space:nowrap; }
+.tl-track{ position:relative; height:16px; background:repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/6 - 1px), var(--soft) calc(100%/6 - 1px), var(--soft) calc(100%/6)); }
+.bar{ position:absolute; top:3px; height:10px; border-radius:3px; background:var(--ink); }
+.bar.l2{ background:var(--muted); }
+.bar.l1{ background:transparent; border:1.5px dashed var(--muted); }
+.plan-band{ position:absolute; top:0; bottom:0; background:color-mix(in srgb, var(--focus) 14%, transparent); border-left:1px solid var(--focus); border-right:1px solid var(--focus); pointer-events:none; }
+.nowline{ position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--focus); pointer-events:none; }
+
+/* Task list */
+.list-h{ margin:6px 0 10px; }
+.task{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px; border-left:4px solid var(--edge, var(--line)); }
+.task.l3{ --edge:var(--ink); } .task.l2{ --edge:var(--muted); } .task.l1{ --edge:var(--line); }
+.task.flash{ animation: flash 1.2s ease-out; }
+@keyframes flash{ from{ box-shadow:0 0 0 3px var(--focus);} to{ box-shadow:0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce){ .task.flash{ animation:none; outline:2px solid var(--focus); } }
+.task-top{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; align-items:baseline; }
+.task h4{ margin:0; font-size:16px; line-height:1.35; font-weight:700; }
+.task h4 .tid{ margin-right:8px; }
+.task .when{ font-size:13px; color:var(--muted); white-space:nowrap; }
+.task .when b{ color:var(--ink); font-weight:600; }
+.overlap{ display:inline-block; font-size:12px; font-weight:600; color:var(--focus); margin-left:6px; }
+.why{ margin:8px 0 0; font-size:13px; display:flex; flex-wrap:wrap; gap:5px; align-items:center; }
+.why .lvl{ font-weight:700; margin-right:2px; }
+.why .t{ border-radius:4px; padding:1px 7px; background:var(--soft); border-left:3px solid var(--c); }
+dl.meta{ display:grid; grid-template-columns: 150px 1fr; gap:4px 14px; margin:10px 0 0; font-size:13.5px; }
+dl.meta dt{ color:var(--muted); }
+dl.meta dd{ margin:0; max-width:80ch; }
+@media (max-width:560px){ dl.meta{ grid-template-columns:1fr; } dl.meta dd{ margin-bottom:6px; } }
+details{ margin-top:8px; font-size:13.5px; }
+details summary{ cursor:pointer; color:var(--muted); }
+details p{ max-width:80ch; margin:6px 0 0; }
+.empty{ padding:36px 20px; text-align:center; color:var(--muted); }
+.empty strong{ display:block; color:var(--ink); font-size:17px; margin-bottom:4px; }
+footer{ margin-top:28px; display:flex; flex-wrap:nowrap; justify-content:space-between; align-items:flex-start; gap:20px 32px; }
+footer .source{ font-size:12.5px; color:var(--muted); max-width:90ch; }
+footer .funding{ font-size:12.5px; color:var(--muted); text-align:right; flex:0 0 auto; }
+footer .funding img{ display:block; margin:0 0 6px auto; max-height:60px; width:auto; }
+footer .funding p{ margin:0; max-width:55ch; }
+@media (max-width: 900px){ footer{ flex-direction:column; } footer .funding{ text-align:left; } footer .funding img{ margin:0 0 6px 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Stakeholder contact check</h1>
+      <p>Select the stakeholders you plan to contact and the period you plan to contact them in. You'll see every ACHIEVE task that reaches out to them in that period as well as a timeline showing all tasks and potential overlaps of outreach.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="picker" aria-label="Stakeholder selection">
+      <h2>Stakeholders</h2>
+      <p class="hint">Pick groups, or named organisations under a group. Selecting several shows tasks matching any of them.</p>
+      <div class="foot top"><span id="selCount">Nothing selected</span><button class="linkbtn" id="toggleAll">Show all</button></div>
+      <input class="search" id="search" type="search" placeholder="Find a stakeholder, e.g. Migros" aria-label="Find a stakeholder">
+      <div id="cats"></div>
+    </aside>
+
+    <main>
+      <section class="panel filters">
+        <h3>Filters</h3>
+        <div class="controls">
+          <div class="dropdown" id="fmtDropdown">
+            <button type="button" class="dropdown-btn" id="fmtBtn" aria-haspopup="true" aria-expanded="false">Format: All</button>
+            <div class="dropdown-menu" id="fmtMenu" hidden></div>
+          </div>
+          <label><input type="checkbox" id="broadToggle" checked> Include broad matches (tasks that refer to "industry" or "policymakers")</label>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite">
+        <div class="sel-summary" id="selSummary"></div>
+        <p class="count-line" id="countLine"></p>
+        <div class="controls">
+          <span class="focus">Focus period: <label>from month <input type="number" id="planFrom" min="1" max="72"></label> <label>to <input type="number" id="planTo" min="1" max="72"></label>
+            <span class="presets"><button class="linkbtn" data-p="1,25">Dec 25–Dec 27</button> <button class="linkbtn" data-p="26,49">Jan 28–Dec 29</button> <button class="linkbtn" data-p="50,72">Jan 30–Nov 31</button> <button class="linkbtn" data-p="1,72">Whole project</button></span></span>
+          <span id="focusDates" class="fdates"></span>
+        </div>
+      </section>
+
+      <section class="panel tl" id="tlPanel">
+        <h3>Timeline</h3>
+        <p class="sub">Solid bars name your stakeholder directly, grey bars match the stakeholder group, dashed bars are broad matches. Select a row to jump to the task.</p>
+        <div class="scrollx"><div class="tl-body">
+          <div class="tl-axis"><span class="tl-axis-label">Month</span><div class="tl-axis-track" id="tlAxis"></div></div>
+          <div class="tl-rows" id="tlRows"></div>
+        </div></div>
+      </section>
+
+      <h3 class="list-h" id="listH">Tasks, in task order</h3>
+      <div id="list"></div>
+    </main>
+  </div>
+
+  <footer>
+    <p class="source">Source: ACHIEVE proposal. Task periods are the months given in the proposal; the actual contact moments within a task may be shorter. Months are counted from December 2025 (M1). WP6, WP7 and WP8 have been removed from the task list as they reach out to stakeholders in a broad and unspecified way. To correct a tag or add a task, contact the KTT team (WP 8).</p>
+    <div class="funding">
+      <img src="data:image/png;base64, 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" alt="ACHIEVE consortium logo">
+      <p>This research is being carried out by the ACHIEVE consortium, which is funded by the Swiss Federal Office of Energy's SWEET programme.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   EDITABLE DATA — everything the tool shows comes from this block.
+   Save the file after editing and reload it in the browser.
+
+   PROJECT_START   calendar month of M1, as "YYYY-MM".
+   DEFAULT_FOCUS   focus period shown when the page opens [from, to].
+
+   CATS            the stakeholder taxonomy shown on the left.
+                   Each group: ["tag_key", "Label shown", ["Named org", ...]]
+                   A new named org must be listed here AND in the task's orgs.
+                   "ind_general" and "pol_general" act as broad matches for
+                   their category; "gen" is only shown when selected.
+
+   FORMATS         the format-type taxonomy used by the "Format" filter.
+                   Each entry: ["ABBR", "Label shown in the filter"]
+
+   TASKS           one entry per task.
+                   id      task number, used for sorting (e.g. "T15.4.2")
+                   start / end   active months (1–72)
+                   tags    group tag_keys from CATS that the task contacts
+                   orgs    named organisations exactly as written in CATS
+                   fmtTags format-type abbreviations from FORMATS that apply
+                           to this task (manually assigned); used only for
+                           the Format filter — it does not change the card.
+                   Other fields are display text copied from the task list.
+   Watch the commas: every entry ends with "}," and text sits in "quotes".
+   ===================================================================== */
+
+const PROJECT_START = "2025-12";
+const DEFAULT_FOCUS = [1, 25]; // this does not work yet!
+const CATS = [
+  { key:"ind", name:"Industry", color:"var(--ind)", groups:[
+    ["ind_retail","Food retailers",["Migros","Coop","Lidl"]],
+    ["ind_food","Food manufacturers & intermediaries",["Planted","Fresh Food & Beverage Group"]],
+    ["ind_farm","Agricultural producers",["Farmers", "Extension agencies", "IP Suisse","AgroCO2ncept","HofLabor"]],
+    ["ind_assoc","Industry associations",["Cemsuisse","VBSA","SCIND","VSPR","Swissmem","SWISSCOFEL"]],
+    ["ind_emit","Emitters & hard-to-abate companies",["ERZ","ZAR / KVA Linth"]],
+    ["ind_ccs","CO₂ capture, transport & storage providers",["Casale","UniSieve","Sulzer","Air Liquide","Aker","MTR"]],
+    ["ind_forest","Forestry, timber & construction",["S-WIN"]],
+    ["ind_biomass","Biomass, biogas & energy actors",[]],
+    ["ind_invest","Investors",[]],
+    ["ind_general","Industry (unspecified)",[]],
+  ]},
+  { key:"pol", name:"Policy", color:"var(--pol)", groups:[
+    ["pol_fed","Federal offices",["FOAG","SFOE","FSO"]],
+    ["pol_cant","Cantonal authorities",["Canton of Zurich","Canton of Zug","Canton of Aargau"]],
+    ["pol_muni","Municipalities",["Commune of Trüllikon"]],
+    ["pol_intl","International stakeholders",[]],
+    ["pol_general","Policymakers (unspecified)",[]],
+  ]},
+  { key:"soc", name:"Society", color:"var(--soc)", groups:[
+    ["soc_cons","Consumers, citizens & the public",[]],
+    ["soc_local","Local residents",[]],
+    ["soc_ngo","NGOs & civil society",[]],
+  ]},
+  { key:"res", name:"Research & experts", color:"var(--res)", groups:[
+    ["res_consortia","Other research consortia & projects",["SWEET reFuel.ch","FiBL (Black goes Green)"]],
+    ["res_experts","Domain experts",[]],
+  ]},
+  { key:"plat", name:"Platforms & collective bodies", color:"var(--plat)", groups:[
+  ["plat", "Round Table Bündner Rheintal 2050", []],
+  ]},
+  { key:"gen", name:"General", color:"var(--gen)", groups:[
+    ["gen","Stakeholders in general (broad outreach, events, communication)",[]],
+  ]},
+  
+];
+
+const FORMATS = [
+  ["CD","Citizen dialogue"],
+  ["PD","Panel discussions/roundtable"],
+  ["INT","Interview"],
+  ["WS","Workshop"],
+  ["SUR","Survey"],
+  ["CoCr","Feedback rounds/co-design and co-creation"],
+  ["DS","Data sharing"],
+  ["FE","Field experiment"],
+  ["WEB","Webinar/Seminar"],
+  ["COM","Communication"],
+  ["CONF","Conferences"],
+];
+
+const TASKS = [
+{
+  id: "T1.1",
+  wp: "WP 1",
+  title: "Reducing GHG emissions in agricultural production",
+  start: 1,
+  end: 72,
+  tags: ["ind_farm"],
+  orgs: ["Farmers", "Extension agencies"],
+  stakeholders: "Farmers, extension agencies",
+  fmt: "Surveys; Field experiment/RCT",
+  fmtTags: ["SUR", "FE"],
+  lead: "ETHZ-AECP, ETHZ-IAS",
+  summary: "Mix of methodologies for quantitative insights into efficacy, cost-efficiency and impact of GHG mitigation strategies in Swiss agriculture, targeting farmers and extension agencies.",
+  desc: "At the farm level, we use a triangulation of methodologies by combining systematic reviews, ex-post analysis using surveys and census data, economic experiments, and advanced ex-ante modeling using agent-based models [11, 12] to provide quantitative insights in the efficacy and cost-efficiency of GHG mitigation strategies in Swiss agriculture and their effects on other goals such as food production and farmer income.",
+},
+{
+  id: "T1.1.1",
+  wp: "WP 1",
+  title: "Synthesis of existing knowledge",
+  start: 1,
+  end: 24,
+  tags: ["ind_farm"],
+  orgs: ["Farmers", "Extension agencies"],
+  stakeholders: "Farmers, extension agencies",
+  fmt: "Expert interviews",
+  fmtTags: ["INT"],
+  lead: "ETHZ-AECP, ETHZ-IAS",
+  summary: "Assess existing knowledge of famrers nad externsion agencies on effectiveness, costs and uncertainties of GHG mitigation measures, potentially via interviews but no clear method stated.",
+  desc: "We review and synthesize existing knowledge to form the basis for subsequent empirical analyses. This includes the effectiveness, costs and uncertainties of GHG mitigation measures [13], policy instrument options [14] and adoption determinants [15]. We review scientific literature and assess expert knowledge including extension agents and farmers.",
+},
+{
+  id: "T1.1.2",
+  wp: "WP 1",
+  title: "Ex-post analysis of farmer behaviour",
+  start: 7,
+  end: 36,
+  tags: ["ind_farm"],
+  orgs: ["Farmers"],
+  stakeholders: "Farmers",
+  fmt: "Survey",
+  fmtTags: ["SUR"],
+  lead: "ETHZ-AECP, ETHZ-IAS",
+  summary: "Large-scale survey targeting 15,000 Swiss farmers, next to econometric analysis to identify determinants of adoption of mitigation measures.",
+  desc: "We empirically analyse ex-post current mitigation practices among Swiss farmers using a large-scale survey complemented by farm census data. The survey targets 15,000 farmers and expects 3,000 responses from a variety of farm types and all three language regions. Econometric analysis will be used to identify the structural and behavioural farm determinants of the adoption of different mitigation measures.",
+},
+{
+  id: "T1.1.3",
+  wp: "WP 1",
+  title: "Ex-ante analysis using economic experiments",
+  start: 19,
+  end: 54,
+  tags: ["ind_farm"],
+  orgs: ["Farmers"],
+  stakeholders: "Farmers",
+  fmt: "Field experiment/RCT",
+  fmtTags: ["FE"],
+  lead: "ETHZ-AECP, ETHZ-IAS",
+  summary: "RCT to understand impact of nudges on Swiss farmers' willingness to adopt mitigation strategies. Discrete choice experiment with 500 Swiss farmers to assess impact of different policy instruments.",
+  desc: "We conduct economic experiments to test ex-ante the potential and acceptance of new policy measures and designs. First, a randomized control trial (RCT) will assess the impact of behavioural nudges on farmers' willingness to adopt mitigation measures. This methodology will be integrated into the large-scale survey mentioned above. Second, a discrete choice experiment will assess how different policy instrument designs influence adoption decisions. Conducted as a follow-up to the large-scale survey, this experiment will collect evidence from 500 farmers to identify cost-effective policy designs.",
+},
+{
+  id: "T1.2.1",
+  wp: "WP 1",
+  title: "Retailer perspectives",
+  start: 37,
+  end: 48,
+  tags: ["ind_retail"],
+  orgs: [],
+  stakeholders: "Swiss retailers",
+  fmt: "Interviews",
+  fmtTags: ["INT"],
+  lead: "ETHZ-SusTec",
+  summary: "",
+  desc: "This task investigates the retailer perspective on emission reduction measures that facilitate consumer behaviour change, as they can serve as entry points for interventions on food waste reduction [18] and low-emission diets [19]. We explore the strategic priorities of Swiss retailers regarding food waste, plant-based alternatives, alternative feed products, and conflicting sustainability concerns (e.g. plastic packaging), using literature reviews and semi-structured interviews with sustainability officers at leading Swiss food retailers. We focus on analysing retailer rationales and limitations in driving consumption changes that reduce agrifood emissions, and how consumer-facing measures (e.g. changes in food offerings) interact with existing sustainability targets (e.g. Scope 1 and 2, plastic packaging) to identify trade-offs shaping the extent of industry involvement in these measures.",
+},
+{
+  id: "T1.2.2",
+  wp: "WP 1",
+  title: "Value chain interdependencies",
+  start: 49,
+  end: 60,
+  tags: ["ind_food", "ind_assoc"],
+  orgs: ["SWISSCOFEL", "Fresh Food & Beverage Group"],
+  stakeholders: "Trade associations (e.g. SWISSCOFEL)/wholesalers/manufacturers (e.g. Fresh Food & Beverage Group AG) ; Swiss food intermediaries",
+  fmt: "Interviews",
+  fmtTags: ["INT"],
+  lead: "ETHZ-SusTec",
+  summary: "",
+  desc: "Building on ETHZ-SusTec research on food waste interdependencies [20], this task adopts a multi-level systems perspective to analyse economic dynamics along the agrifood value chain that may support or hinder integrated GHG emissions reductions measures. Drawing on findings from T1.1.3 and T1.4.3, a literature review and value chain analysis, we will select measures with high emissions reduction potential and multi-stakeholder involvement. We will conduct semi-structured interviews with Swiss food intermediaries, such as trade associations (e.g. SWISSCOFEL), wholesalers and manufacturers (e.g. Fresh Food & Beverage Group AG) to identify which actors bear the economic burden of these reduction measures, how this varies by product type, and what economic bottlenecks (e.g. trade agreements, financial incentives and supply chain structures) hinder implementation. By uncovering key leverage points for unlocking systemic GHG emission-reducing measures in the Swiss agri-food sector, this research links T1.1, T1.3 and T1.4, and supports the development of informed scenarios for GHG mitigation pathways in WP 9. Insights related to food waste will be shared with T2.1 as a biomass source for composting.",
+},
+{
+  id: "T1.3.1",
+  wp: "WP 1",
+  title: "Low-emission food products learning curves",
+  start: 1,
+  end: 72,
+  tags: ["res_experts", "ind_food", "ind_invest"],
+  orgs: [],
+  stakeholders: "Food scientists, producers, investors",
+  fmt: "Expert interviews",
+  fmtTags: ["INT"],
+  lead: "ETHZ-EPG, ETHZ-AECP",
+  summary: "Learning curve development for alternative proteins and meat substitutes using literature review, expert interviews with food scientists, producers and investors.",
+  desc: "This task led by ETHZ-EPG in collaboration with ETHZ-AECP applies learning curve methodologies from innovation research (e.g., Malhotra and Schmidt, 2020) in sectors like energy to the food system, providing novel conceptualization and estimation of cost reduction potentials of low-emission food products  as alternative proteins and meat substitutes. This includes a literature review, expert interviews with food scientists, producers, and investors, and learning curve development. Specifically, we will investigate how the design and process complexity as well as the need for customization [21] of different types of alternative proteins and meat substitutes affect the degree to which we can anticipate their costs to decrease by a fixed percentage for each doubling of its cumulative installed capacity. Besides offering new insights on the potential cost development pathways for different types of low-emission food products, this task further offers a theoretical advancement of the existing innovation research on learning curves by applying it to food technologies rooted in bio-chemical and bio-physical processes (as compared to energy technologies rooted in physical and chemical laws). This task feeds into T1.2.1 and T1.4.3.",
+},
+{
+  id: "T1.3.2",
+  wp: "WP 1",
+  title: "Field-experimental assessment of adoption and substitution effects",
+  start: 1,
+  end: 48,
+  tags: ["soc_cons", "ind_retail", "ind_food", "pol_fed"],
+  orgs: ["Migros", "Coop", "Lidl", "Planted", "FSO"],
+  stakeholders: "Consumers; Migros; Coop; Lidl; Planted; Swiss Federal Office of Statistics (FSO); Major retailers",
+  fmt: "Field experiment/RCT",
+  fmtTags: ["FE"],
+  lead: "ETHZ-EPG, SUPSI, ETHZ-AECP",
+  summary: "RCT with individual consumers in collaboration with major retailers and industry partners. Representative sample provided by FSO, shopping data from retail partners.",
+  desc: "This task involves a RCT with several individual consumers and quasi-experimental designs in collaboration with major retailers like Lidl, Coop, Migros, and industry partners such as Planted. The RCT will provide  causal evidence on respective food policy attitudes [22, 23, 24]. For this RCT we draw a representative sample of consumers from a panel provided by the Swiss Federal Office of Statistics and receive shopping data from our retail partners. Participants are randomly assigned to different experience and label treatment groups. The second experiment will be a synthetic control and matched difference-in-difference analysis at the retailer store level, testing the impact of product positioning and tasting stations, alongside price-based (i.e., price-parity of low-emission products) and informational treatments about the emission intensity of food products. This task is closely linked to T level experiential and rational decision-making processes by analysing physiological signals of a subsample of participants in the second experiment in T1.3.2. Further this task feeds into T1.2.1 and T1.4.3.",
+},
+{
+  id: "T1.4.1",
+  wp: "WP 1",
+  title: "Analysis of past dietary changes",
+  start: 1,
+  end: 36,
+  tags: ["res_experts"],
+  orgs: [],
+  stakeholders: "Key informants, food scientists, historians",
+  fmt: "Interviews",
+  fmtTags: ["INT"],
+  lead: "SUPSI, ETHZ-EPG",
+  summary: "Use document analysis, interviews with key informants such as food scientists and historians, and statistical analysis to understand systemic factors shaping past food behaviour changes in Switzerland.",
+  desc: "To understand how food behaviours changed in the past in Switzerland, we will identify and analyse the systemic factors (social, economic, technological and institutional) involved in consumption changes with a focus on the (re)definition of practices across time and space. The analysis will rely on a selective blending of theories of practice [25] and of socio-technical transitions [26], employing data collected through document analysis, interviews with key informants (e.g. food scientists and historians) and statistical analysis of food consumption data (e.g. food balance sheets, household budget surveys or individual dietary surveys such as \"menuCH\"). The results will directly inform model development in T14.3.",
+},
+{
+  id: "T1.4.2",
+  wp: "WP 1",
+  title: "Lab-in-the-field experiments of consumer behaviour",
+  start: 1,
+  end: 42,
+  tags: ["soc_cons", "ind_retail"],
+  orgs: ["Migros", "Coop", "Lidl"],
+  stakeholders: "Consumers; Migros; Coop; Lidl",
+  fmt: "Surveys; Field experiment/RCT",
+  fmtTags: ["SUR", "FE"],
+  lead: "SUPSI, ETHZ-EPG",
+  summary: "Lab-in-the field experiments with pre- and post shopping surveys and measuring indicators of emotional and cognitive arousal targeting consumers in six stores of Lidl, Coop and Migros.",
+  desc: "To understand the micro-level decision process of consumers with focus on cognitive versus emotional processes, we will conduct lab-in-the-field experiments in six stores - one treated and one control store, from each of the three retail partners (Lidl, Coop, Migros) of the second experiment of T1.3.2. Treated stores will feature one of the store-level interventions tested in T1.3.2. Participants will be equipped with wearable devices to measure physiological signals such as skin conductance and heart rate variability, providing real-time indicators of emotional and cognitive arousal [27]. Through pre- and post-shopping surveys we will collect socio-economic characteristics, sustainability attitudes and psychological traits, and engage participants in incentivized behavioural tasks (e.g., Dictator Game). The results will contribute to the modeling of T1.4.3.",
+},
+{
+  id: "T1.5",
+  wp: "WP 1",
+  title: "Synthesis, coordination and outreach",
+  start: 1,
+  end: 72,
+  tags: ["gen", "ind_farm", "ind_food"],
+  orgs: [],
+  stakeholders: "Agri-food sector; Stakeholders (general)",
+  fmt: "Workshops; Webinars; Communication materials (website/social media/press/blog); Policy/industry briefs",
+  fmtTags: ["WS", "WEB", "COM"],
+  lead: "ETHZ-AECP, ETHZ-WFSC",
+  summary: "Synthesis of WP1 as basis for interdisciplinary work, facilitating and coordinating stakeholder interactions.",
+  desc: "This task provides a coherent basis for the interdisciplinary work in WP 1 (e.g. via a joint framework paper), develops a joint synthesis, scenarios and storylines as input for WP 9, facilitates and coordinates stakeholder interactions, support communication and outreach in the agri-food sector, e.g. by realizing workshops and webinars as well as by facilitating blog posts, industry and policy briefs (e.g. in Agrarpolitik Blog).",
+},
+{
+  id: "T2.1",
+  wp: "WP 2",
+  title: "Develop options for the use of forests and woody biomass to achieve net zero under climate change and disturbance scenarios",
+  start: 1,
+  end: 72,
+  tags: ["ind_forest", "pol_general"],
+  orgs: [],
+  stakeholders: "stakeholders from forestry, the timber industry, and policy",
+  fmt: "Co-design/co-creation sessions",
+  fmtTags: ["CoCr"],
+  lead: "WSL-RES, Empa-TSL, SRD, CLB, S-WIN",
+  summary: "Revising models for forest and soil to adopt to new extremes, refining model outputs through co-creation labs involving stakeholders from forestry, the timber industry, and policy to support informed decision-making and practical actions. Outcomes inform IWHS and influence federal and cantonal forest and timber policies.",
+  desc: "WSL-RES will revise the forest model MASSIMO [31] and the soil model YASSO [32] to better address extreme climate scenarios and disturbances. Since 2018, conditions have been exceptionally warm and dry - trends that climate models suggest will become the new normal. Existing forest models often struggle with such extremes leading to inflated estimates of forest carbon sinks. To more accurately assess the CO2 impacts of climate-adapted forest management, we will update our models to reflect climate-driven changes in forest demographics and management practices. Model output will be refined through co-creation labs involving stakeholders from forestry, the timber industry, and policy. These collaborative efforts aim to support informed decision-making and practical actions that contribute to -zero goals. The outcomes will directly inform the IWHS and influence both federal and cantonal forest and timber policies.",
+},
+{
+  id: "T2.1.3",
+  wp: "WP 2",
+  title: "Elaborate pathways and policy options for decision-makers in co-creation labs",
+  start: 12,
+  end: 72,
+  tags: ["ind_forest", "pol_general"],
+  orgs: [],
+  stakeholders: "Stakeholders  from forestry, the timber industry, and policy",
+  fmt: "Workshops; Co-design/co-creation sessions",
+  fmtTags: ["WS", "CoCr"],
+  lead: "WSL-RES, Empa-TSL, SRD, CLB, S-WIN",
+  summary: "Present scenario results in co-creation labs with S-WIN, CLB and Empa-TSL to refine assumptions, narratives and boundary conditions. Align outputs with game-workshops in WP11.",
+  desc: "Scenario results from T2.1.2 will be presented and discussed in at least four co-creation labs in collaboration with S-WIN, CLB and Empa-TSL to refine modelling assumptions, narratives, and boundary conditions. These labs aim to integrate current scientific knowledge on forest development with the practical experience of stakeholders from forestry, the timber industry, and policy. Together, participants will explore forest-based strategies to support net-zero goals under climate change and disturbance scenarios. Outcomes will be aligned with the stakeholder game-workshops in WP 11.",
+},
+{
+  id: "T2.2.3",
+  wp: "WP 2",
+  title: "Calculate biomass-based energy production",
+  start: 24,
+  end: 36,
+  tags: ["ind_biomass"],
+  orgs: [],
+  stakeholders: "Swiss biogas and pyrolysis plants",
+  fmt: "Collect information",
+  fmtTags: ["DS"],
+  lead: "Agroscope-KLIM, ETHZ-IAC, Agroscope-NBAM",
+  summary: "Collect information on typical type of biogas and pyrolysis plants used in Switzerland to roughly quantify  energy production using biomass estimates from T2.2.1 and T2.5. Share data with WP5.",
+  desc: "Collect information on typical type of biogas and pyrolysis plants used in Switzerland to roughly quantify  energy production using biomass estimates from T2.2.1 and T2.5. Share data with WP5.",
+},
+{
+  id: "T2.2.4",
+  wp: "WP 2",
+  title: "Risks and co-benefits of biochar and organic matter additions for soils",
+  start: 6,
+  end: 36,
+  tags: ["res_consortia"],
+  orgs: ["FiBL (Black goes Green)"],
+  stakeholders: "Ongoing biochar projects (e.g., Black goes Green by FiBL)",
+  fmt: "Collect data on risks and co-benefits",
+  fmtTags: ["DS"],
+  lead: "Agroscope-KLIM, ETHZ-IAC, Agroscope-NBAM",
+  summary: "Exchanging with other projects to gather information on risks and co-benefits of different types of organic matter for soils.",
+  desc: "Collect data on risks and co-benefits of different types of organic matter for soils from literature and through exchange with ongoing projects (Black goes Green by FiBL). Risks include e.g. potential contamination of soils with heavy metals in manure or plastic in compost. Co-benefits for soils include improvement of physical, chemical and biological soil health.",
+},
+{
+  id: "T2.3.1",
+  wp: "WP 2",
+  title: "National Material Flow Analysis (MFA) of biomass",
+  start: 1,
+  end: 48,
+  tags: ["res_experts", "ind_biomass"],
+  orgs: [],
+  stakeholders: "Cross-sector experts with data or insights on Swiss biomass flows (production, processing, use/disposal)",
+  fmt: "Interviews",
+  fmtTags: ["INT"],
+  lead: "Empa-TSL, Empa-CWM, ETHZ-IAC, WSL-RES, Agroscope-KLIM, Biomasse Suisse, ETHZ-ESD, dsm-firmenich, Empa-NEST",
+  summary: "Establishing a Swiss biomass flow analysis including converting it into a carbon flow analysis using MFA, literature review and semi-structured expert interviews.",
+  desc: "We analyse current Swiss biomass flows across production, processing, and use/disposal stages. Data is compiled from models  of WSL-RES and Agroscope-KLIM, federal statistics, and above-mentioned reports. The MatCH project [41] of Empa-TSL, a comprehensive MFA across all sectors, will deepen the analysis for the construction industry. ETHZ-IAC converts the MFA into a carbon flow analysis. Methods include MFA, literature review, and semi-structured expert interviews.",
+},
+{
+  id: "T2.4.2",
+  wp: "WP 2",
+  title: "Biomass market development analysis",
+  start: 1,
+  end: 28,
+  tags: ["ind_biomass"],
+  orgs: [],
+  stakeholders: "Biomass market experts, practitioners",
+  fmt: "semi-structured expert Interviews; informing practitioners and gathering their perspectives",
+  fmtTags: ["INT", "COM"],
+  lead: "ETHZ-SusTec",
+  summary: "Exploring demand patterns in biomass markets complementing quantitative demand calculation with interviews with biomass market experts. Exchanging insights with WP11 to inform practitioners and including their perspectives.",
+  desc: "We qualitatively explore demand patterns in often understudied biomass markets: the underpinning rationale, motivations and limitations for biomass demand, including trade-offs and challenges for developing biomass value chains due to competition among biomass, technological shifts and regulatory changes, building on the insights of T2.4.1. These insights are obtained from a qualitative interview analysis with biomass market experts. This qualitative analysis of market development complements quantitative demand calculations of current biomass flows (T2.3) and feeds to understanding circularity of biobased materials (WP 3). We exchange socio-economic insights with the gamification implementation project (WP 11), both informing practitioners and to ground our analysis in practitioners' perspectives and identifying gaps.",
+},
+{
+  id: "T3.1.1",
+  wp: "WP 3",
+  title: "Identification of sector-specific GHG reduction measures",
+  start: 1,
+  end: 18,
+  tags: ["ind_assoc"],
+  orgs: ["VBSA", "Cemsuisse", "SCIND", "VSPR"],
+  stakeholders: "Partnering industry associations: VBSA;Cemsuisse; SCIND;VSPR",
+  fmt: "requesting existing roadmaps; partners will review output",
+  fmtTags: ["DS", "CoCr"],
+  lead: "HEIG-VD, ETHZ-EPSE, ETHZ-SusTec, SCIND, Cemsuisse, VSPR, VBSA",
+  summary: "Assess intra-sectoral decarbonization measures for chemical/pharmaceutical, plastic recycling, cement/building, and waste treatment sectors by reviewing scientific and grey literature and matching it with existing roadmapy by partnering Swiss industry associations. Further assessment on how stakeholder perceptions align and complementing inventory of technologies with measures adressing, e.g., resource demand. Review of findings by partnering industry associations.",
+  desc: "We will identify potential intra-sectoral decarbonization measures for the chemical/pharmaceutical, plastic recycling, cement/building, and waste treatment sectors. This analysis will be done through a review of scientific and grey literature and be matched with existing roadmaps by our partnering Swiss industry associations (e.g., SCIND, Cemsuisse, VSPR, VBSA). Particular attention will be given to measures that do not rely on the CCUTS value chain or CDR methods. The Swiss chemical/pharmaceutical sector currently lacks a comprehensive roadmap and will therefore be addressed in the dedicated Implementation Project (WP 18). For plastic recycling and waste treatment sectors, ETHZ-EPSE and ETHZ-SusTec will compile an inventory of current and emerging technologies for waste sorting, pre-treatment, and both mechanical and chemical recycling. Key parameters including feedstock and output quality, input quantity, carbon footprint, and economic performance will be used to evaluate trade-offs and integration potentials [60]. We will also assess how stakeholder perceptions align around specifications and quality criteria for recycled materials [61]. Finally, we will complement our inventory of technologies with measures addressing resource demand, waste generation, and consumer behaviour, such as the adoption of new separate collection schemes [62], single-use product bans [63], or taxes on unsorted waste generation [64]. We will assess how these measures contribute to reduced waste generation and increased recycling rates, and their resulting GHG reduction potential and costs. HEIG-VD will review existing literature and roadmaps for the cement (material scale) and will integrate the roadmap for buildings  including the Net Zero GHG Emissions in the Building Sector preliminary findings [65, 66]. This task will compile fragmented knowledge across the building sector from emissions linked to materials like hard-to-abate emissions due to cement production to whole-building emissions, including both construction-related indirect emissions and direct operational emissions. For the hard-to-abate emissions, we will also integrate low-emission alternatives such as alkali-activated cements or the use of substitution materials e.g., reuse or biobased materials (linked to WP 2) [67]. For each sector, we will develop an inventory of these measures and conduct a preliminary assessment of their GHG reduction potential, cost, energy demand, environmental co-benefits and trade-offs, and key opportunities and barriers (M3.1). Partner industry associations (SCIND, VSPR, VBSA, Cemsuisse) will review the inventories for completeness and suggest additional measures as needed.",
+},
+{
+  id: "T3.1.2",
+  wp: "WP 3",
+  title: "Identification of cross-sectorial GHG reduction measures",
+  start: 6,
+  end: 24,
+  tags: ["ind_assoc"],
+  orgs: ["VBSA", "Cemsuisse", "SCIND", "VSPR"],
+  stakeholders: "VBSA;Cemsuisse; SCIND;VSPR",
+  fmt: "close cooperation",
+  fmtTags: ["CoCr"],
+  lead: "HEIG-VD, ETHZ-EPSE, ETHZ-SusTec",
+  summary: "Close cooperation with industry partners to identify cross-sectoral interactions and assess their potential to support a circular economy.",
+  desc: "By analysing the inputs and outputs of the measures identified in T3.1.1, ETHZ-EPSE, ETHZ-Sustec, and HEIG-VD will identify cross-sectoral interactions and assess their potential to support a circular economy, in close cooperation with our partners (SCIND, VSPR, VBSA, and Cemsuisse). Examples of such interactions could include the following ideas: 1) Plastic recycling and waste treatment: Increasing plastic recycling reduces the volume of waste sent for incineration, thereby decreasing reliance on waste-to-energy systems that require CCS. 2) Waste and Construction: Alternative building materials, such as alkali-activated cements, can incorporate industrial waste like ashes. [67] 3) Role of biomass: Using biomass in the construction and chemical sectors can reduce emissions at end-of-life and decrease dependence on imported fossil fuels. However, the limited biomass availability will come as a constraint and will be discussed with WP 2. 4) Role of demand-side management: Increasing separate collection of plastic waste has the potential to improve plastic recycling but will reduce the amount of waste available for waste-to-energy and co-processing in cement kilns [58, 68]. be exploited to evaluate these interactions and systematically identify a full list, including their potential benefits in terms of cost, energy demand, and environmental impact. A comprehensive inventory of these measures will be developed, along with a preliminary assessment of their GHG reduction potential, costs, energy requirements, technical opportunities, and barriers (D3.1).",
+},
+{
+  id: "T3.2.1",
+  wp: "WP 3",
+  title: "Economic and environmental models of circular technologies",
+  start: 12,
+  end: 36,
+  tags: ["ind_assoc", "res_consortia"],
+  orgs: ["VBSA", "Cemsuisse", "SCIND", "VSPR", "SWEET reFuel.ch"],
+  stakeholders: "VBSA;Cemsuisse; SCIND;VSPR; other research projects (SWEET refuel)",
+  fmt: "Data provision for model",
+  fmtTags: ["DS"],
+  lead: "ETHZ-EPSE, HEIG-VD",
+  summary: "Developing integrated economic and environmental descriptions of technologies for the different sectors and their effect on the Swiss energy system. Building on existing global models which will be regionalized for Switzerland. Required data to be retrieved from literature sources, industrial partners and projects such as SWEEt reFuel.ch",
+  desc: "We will develop integrated economic and environmental descriptions of technologies, both intra-sectorial and cross-sectorial, listed in T3.1. ETHZ-EPSE will focus on technologies for chemical/pharmaceutical, plastic recycling and waste treatment sectors while HEIG-VD will focus on the cement and building sector. The technology models will include technology input and output material flows, emissions, environmental impacts, heat and electricity requirements, and CAPEX and OPEX. We will also assess the heat and electricity requirements of all technologies to capture their effect on the Swiss energy system (connection to SWEET PATHFNDR, refuel.CH, CoSi) and prepare T3.2.3. We will consider current and emerging technologies and incorporating both conventional fossil production and future pathways using biomass, carbon capture and utilization (CCU) - based, or waste as carbon sources. We can build upon existing global models in our groups [69], which need to be regionalized for Switzerland. The required data for model building will be retrieved from literature sources, industrial partners, and projects such as SWEET reFuel.ch.",
+},
+{
+  id: "T3.3.1",
+  wp: "WP 3",
+  title: "Firm level: Blueprints for low-carbon business models",
+  start: 12,
+  end: 48,
+  tags: ["ind_emit"],
+  orgs: [],
+  stakeholders: "companies operating in hard-to-abate sectors in Switzerland and beyond",
+  fmt: "Interviews",
+  fmtTags: ["INT"],
+  lead: "ETHZ-SusTec, HEIG-VD, INFRAS, VBSA, Cemsuisse, VSPR, SCIND",
+  summary: "Creating firm-level case studies to understand organisational level impact on system dynamics. Interviews with companies in hard-to-abate sectors in Switzerland and beyond across the entire value chain. Interviews to check potential gaps between roadmaps and current trajectories within the sector transition. Access to stakeholders supported by partnering industry associations.",
+  desc: "In this task, we provide firm-level case studies that complement our sectoral and cross-sectoral analyses, revealing how strategic decision-making for GHG emission reductions via circularity at the organizational level both shapes and responds to broader system dynamics. ETHZ-SusTec aims to conduct approx. 25 semi-structured interviews with a set of companies operating in hard-to-abate sectors in Switzerland and beyond. HEIG-VD will support ETHZ-SusTec for the cement and building sector. We will select stakeholders representing different stages of the value chain (e.g., for the building and cement sector: planners, architects, and construction firms) to ensure diverse perspectives. Specifically, for the building sector, we will check from bottom-up analyses the potential gaps between the roadmap from T3.1 and the current trajectories within the sector transition to net-zero on both direct (linked to materials and especially cements) and indirect emissions (linked to operational energy use). These interviews will be conducted in parallel with T4.1.2 and T4.3.1, while ETHZ-SusTec will oversee the interview process. VBSA, Cemsuisse, SCIND, and VSPR will leverage their industry networks to facilitate access to key stakeholders across these sectors. For this task, we will assess the set of actions (e.g. change of product portfolio, production processes or business models [73]) that companies in hard-to-abate sectors can take to implement cross-sectoral decarbonization measures. In addition, we will analyse how companies translate current regulatory debates (e.g., CO2 pricing, production caps, or PFAS restrictions), as well as market dynamics (e.g., changes in recyclate prices or trade balances) differently into changes in  business models and product portfolios. The goal of the analysis is to develop blueprints for how companies can implement circular and cross-sectoral decarbonization measures in hard-to-abate sectors.",
+},
+{
+  id: "T3.3.2",
+  wp: "WP 3",
+  title: "Policy-level: Cross-sectoral policies to accelerate the alternative decarbonization measures",
+  start: 12,
+  end: 48,
+  tags: ["ind_emit"],
+  orgs: [],
+  stakeholders: "Industry experts from chemicals & pharmceuticals, buildings and cement, waste-treatment, and plastic recycling sectors",
+  fmt: "Expert Interviews",
+  fmtTags: ["INT"],
+  lead: "ETHZ-SusTec, HEIG-VD, INFRAS, VBSA, Cemsuisse, VSPR, SCIND",
+  summary: "Identifying interactions of net-zero technologies across multiple sectors by applying analysis to concrete caes. Analysis combines available quantitative data with qualitative data from expert interviews.",
+  desc: "Previous research has highlighted how net-zero technologies interact across multiple sectors requiring coordinated policy approaches [74, 75]. In this task, ETHZ-SusTec will: i) identify current and future policies and market dynamics that connect the chemicals & pharmaceuticals, building and cement, waste-treatment, and plastic recycling sectors, and ii) assess their impact trajectories across these hard-to-abate sectors. We will apply this analysis to concrete cases like recycled content targets and PFAS restrictions placing the Swiss hard-to-abate sectors into the context of European, and global economic and regulatory developments. The analysis will combine data from industry sources, market reports, and statistical agencies, with qualitative data from expert interviews to conduct a robust assessment of cross-sectoral dynamics of policies. Results will be shared with WP 14 (INFRAS) and provide guidance on avoiding unintended consequences while identifying high-leverage intervention points for system transformation.",
+},
+{
+  id: "T3.3.3",
+  wp: "WP 3",
+  title: "Value-chain level: Cross-sectoral  couplings and value chain interactions",
+  start: 36,
+  end: 60,
+  tags: ["ind_emit"],
+  orgs: [],
+  stakeholders: "Stakeholders from Swiss hard-to-abate sectors",
+  fmt: "Interviews",
+  fmtTags: ["INT"],
+  lead: "ETHZ-Sustec, HEIG-VD",
+  summary: "Using stakeholder interviews and available data to map key process, material, and economic flows between sectors to highlight cross-sectoral dynamics. Development of 2-3 pathways that illustrate how implementation of alternative decarbonization technologies might reconfigure value chains across Swiss hard-to-abate sectors.",
+  desc: "Building on findings from firm and policy analyses, we will investigate how emerging decarbonization technologies as identified in T3.1 create new couplings between hard to abate sectors in Switzerland. For the chemicals & pharmaceuticals, waste-treatment, and plastics recycling sectors, ETHZ-SusTec will classify how technologies, such as thermochemical recycling technologies or bio-based materials reshape interactions between sectors. Using stakeholder interviews, literature reviews, and industry databases, we will map key process, material, and economic flows between sectors to highlight cross-sectoral dynamics, including feedstock competition, input-output synergies, and resource interdependencies between value chains [76, 77]. For the buildings and cement, and the waste treatment sectors, HEIG-VD will examine emerging examples from stakeholders who integrate recycled, reuse or low-carbon materials in buildings or utilize waste heat from incinerators in district heating systems. These analyses will enable us to develop 2-3 pathways illustrating how implementation of alternative decarbonization technologies could reconfigure value chains across Swiss hard-to-abate sectors. Each pathway will show different patterns of cross-sectoral integration and their implications for resource flows and economic relationships.",
+},
+{
+  id: "T3.4.2",
+  wp: "WP 3",
+  title: "Cross-sectoral circular carbon economy roadmap for Swiss hard-to-abate sectors",
+  start: 42,
+  end: 72,
+  tags: ["ind_emit", "ind_general", "pol_general", "soc_ngo"],
+  orgs: [],
+  stakeholders: "Key stakeholders from hard-to-abate sectors; policy experts; technology providers; civil society representatives",
+  fmt: "Roundtables",
+  fmtTags: ["PD"],
+  lead: "ETHZ-SusTec, ETHZ-EPSE, HEIG-VD, INFRAS",
+  summary: "",
+  desc: "To translate our analytical findings into i) options for industry to adopt cross-sectoral measures and ii) policy options to foster technology adoption, the WP team will conduct cross-sectoral roundtables with key stakeholders from the studied sectors, alongside policy experts, technology providers, and civil society representatives (M3.3). Prior to these roundtables, we will synthesize our findings on optimal cross-sectorial transition pathways (T3.2) and implementation drivers and barriers at firm-, value-chain, and policy-level (T.3.3). The roundtables will: (1) validate & complement the co-benefits and trade-offs  identified in T3.1-3.4, (2) develop a cross-sectorial roadmap for Switzerland's circular, net-zero economy, (3) identify implementation priorities and responsibilities among stakeholder groups. The resulting roadmap will be refined against our research findings, highlighting key decarbonization measures with their associated implementation drivers and barriers. The resulting roadmap will propose an update of the scale of CCS and CDR in Switzerland and will be transferred to WP 4 and 5 (D3.4). The roadmap will also identify feasible pathways leveraging economic and environmental cross-sectoral synergies and will be shared with INFRAS (WP 14) to provide policy options that can guide towards a net-zero circular economy for Switzerland in hard-to-abate sectors. Further iteration will happen with the other WP after sharing the roadmap.",
+},
+{
+  id: "T4.1.1",
+  wp: "WP 4",
+  title: "Harmonization and regionalization to Switzerland of point-source CO2 capture technologies",
+  start: 1,
+  end: 24,
+  tags: ["ind_ccs"],
+  orgs: ["Casale"],
+  stakeholders: "Casale",
+  fmt: "Providing industrial and technology insights",
+  fmtTags: ["DS"],
+  lead: "THZ-EPSE, Casale, UniSieve, ERZ, ZAR, VBSA, Cemsuisse, SCIND, ETHZ-\nSusTec, TBF, INFRAS",
+  summary: "Developing models for CO2 capture technologies building on existing models and including limitaions and advantages of technologies, supported by Casale providing industrial and technology insights.",
+  desc: "ETHZ-EPSE will use literature data to develop inventory models for various point-source CO2 capture technologies. We will build on the large knowledge base available, in particular, in Europe (e.g. through Horizon projects such 3D DMX Demonstration in Dunkirk, ACCSESS or UPTAKE). These models will serve as the foundation for harmonized and regionalized LCAs and TEAs [79], ensuring that factors such as material and energy costs, energy supply, and other parameters are tailored to the Swiss context. If required process models will be developed to fill critical gaps [80]. We will assess the advantages and limitations of each technology, including retrofittability, degradation risks associated with different flue gas components (e.g., NOx, SOx), and the safety of the chemicals involved. Furthermore, we will evaluate the impact of achieving capture rates above 90% for each technology [81], as well as how the scale of the capture plant influences key performance characteristics. This work will be supported by Casale providing industrial and technology insights.",
+},
+{
+  id: "T4.1.2",
+  wp: "WP 4",
+  title: "Practical opportunities and limitations for emitters and CO2 capture providers",
+  start: 6,
+  end: 42,
+  tags: ["ind_ccs", "ind_emit", "ind_assoc"],
+  orgs: ["UniSieve", "Sulzer", "Air Liquide", "Aker", "MTR", "VBSA", "ZAR / KVA Linth", "ERZ", "Cemsuisse", "SCIND"],
+  stakeholders: "(i) CO2 capture technology providers from Switzerland (e.g., UniSieve, Sulzer) and abroad (e.g., AirLiquide, Aker, MTR); (ii) Swiss emitters planning to implement CO2 capture (e.g., VBSA, ZAR/KVA Linth, ERZ, Cemsuisse, and SCIND)",
+  fmt: "Interviews",
+  fmtTags: ["INT"],
+  lead: "ETHZ-EPSE, Casale, UniSieve, ERZ, ZAR, VBSA, Cemsuisse, SCIND, ETHZ-SusTec, TBF, INFRAS",
+  summary: "Gathering information on CO2 capture technologies and needs for implementation to include in database planned by TBF in T4.3.1. Unstructured interviews with two stakeholder groups: Swiss and international CO2 capture technology providers and Swiss emitters planning to implement CO2 capture.",
+  desc: "ETHZ-EPSE will conduct unstructured interviews with two key industrial stakeholder groups: (i) CO2 capture technology providers from Switzerland (e.g., UniSieve, Sulzer) and abroad (e.g., AirLiquide, Aker, MTR) to gain insights into their technologies and on whether improvements are possible (e.g., to  enhance resistance to NOx); (ii) Swiss emitters planning to implement CO2 capture (e.g., VBSA, ZAR/KVA Linth, ERZ, Cemsuisse, and SCIND) to understand the specific needs of their plants. Stakeholder outreach and interviews will be coordinated with T4.3.1 (TBF), WP 3 (ETHZ-SusTec) and WP 14 (INFRAS). We will gather sector-specific plant characteristics, including flue gas composition and temperature, as well as the flow rate and scale of emissions. The collected information will be integrated into the database planned by TBF in T4.3.1.",
+},
+{
+  id: "T4.2.5",
+  wp: "WP 4",
+  title: "Upscaling roadmap for CO2 storage in Switzerland",
+  start: 1,
+  end: 60,
+  tags: ["ind_ccs", "ind_general"],
+  orgs: [],
+  stakeholders: "Industry; Storage providers; collaboration with relevant industry partners; relevant industry partners",
+  fmt: "Workshops; close collaboration",
+  fmtTags: ["WS", "CoCr"],
+  lead: "ETHZ-SED, ETHZ-SusTec, ETHZ-GEG, ETHZ-EEG, UniGe, UniBe-RWI, UniNe, SRD",
+  summary: "Creating a first national CO2 storage roadmap for Switzerland. Based on close collaboration with relevant industry partners, available data from other projects (e.g., COREu), other cases. Conducting workshops with key stakeholders (e.g., storage providers across Europe) and outline of details next steps for upscaling CO2 storage.",
+  desc: "Building on T4.2, on the learnings from WPs 13-15 and WP 17, and in close collaboration with relevant industry partners, ETHZ-SusTec will create the first national CO2 storage roadmap for Switzerland. It will consider and build on the regulatory framework assessed in WP 14, develop real-world constraints for the storage  infrastructure roll-out, and assess governance aspects. We will investigate current and potential new practices in Europe and technical regulations for similar infrastructure in Switzerland. As for the governance aspects, based on literature and building on the findings from COREu, we will investigate options for organizational (e.g., funding, risk management, revenue sharing) and financial (e.g., funding, risk management, revenue sharing) models for (shared) storage infrastructure in Switzerland. We will include initial considerations on how these aspects can be effectively addressed and implemented to establish functional and sustainable CO2 storage in Switzerland. To further scope the work, we conduct workshops with key stakeholders (e.g., storage providers across Europe). Finally, we outline in detail the steps required to upscale CO2 storage from its current status (zero) to values of several Mt per year by 2050, if found viable. We will define how and where the next steps could take place by 2030.",
+},
+{
+  id: "T4.3.1",
+  wp: "WP 4",
+  title: "Stakeholder interviews and adaptive database for point-source emitters in Switzerland",
+  start: 6,
+  end: 42,
+  tags: ["ind_emit"],
+  orgs: [],
+  stakeholders: "Key Swiss point source emitters",
+  fmt: "Interviews",
+  fmtTags: ["INT"],
+  lead: "TBF, CO2 Pipeline Schweiz, ETHZ-EPSE, ETHZ-SusTec",
+  summary: "Understanding Swiss point-source emitters' plans to capture CO2 and transport pathways through a series of interviews. Development of an adaptive database based on the collected information as a resource for emitters.",
+  desc: "Through a series of interviews of key Swiss point-source emitters, performed in conjunction with T3.3.1. (ETHZ-SusTec) and T4.1.2 (ETHZ-EPSE), we aim to understand their plans regarding capturing of CO2 (e.g., quantities, space and logistic constraints, timeline) and transport pathways that are inevitably interlinked. Based on the information collected, TBF will develop a database that consolidates all relevant data in a centralized, accessible format. This database will serve as a resource for emitters to explore synergies and potentially form regional clusters or collaborations. Since the database is adaptive, it can evolve as new information becomes available, or plans change. Furthermore, it will inform T4.4.1 that focuses on applying GIS tools for CCUTS infrastructure development.",
+},
+{
+  id: "T4.3.2",
+  wp: "WP 4",
+  title: "Pathways for a CO2 transport network in Switzerland",
+  start: 36,
+  end: 54,
+  tags: ["ind_ccs"],
+  orgs: [],
+  stakeholders: "Key infrastructure and transport stakeholders",
+  fmt: "Dialogue/information exchange",
+  fmtTags: ["COM"],
+  lead: "TBF, CO2 Pipeline Schweiz, ETHZ-EPSE, ETHZ-SusTec",
+  summary: "",
+  desc: "Building on the results of T4.3.1, in this task TBF, supported by CO2 Pipeline Schweiz, aims to synthesize the findings into coherent qualitative scenarios, fostering mutual understanding and dialogue among the diverse stakeholders involved in implementing a CO2 transport leading dialogue for large-scale infrastructure projects, such as the Limeco project in Dietikon (Limeco, 2024), will be essential for achieving this. Building on the quantitative data from point-source emitters in T4.3.1 and the dialogue process with key stakeholders, TBF will synthesize the findings into coherent transport scenarios for Switzerland, including assessments of their economic viability. The analysis will identify opportunities for coordinated action and explore where targeted interventions could accelerate the development of a CO2 transport network. Insights from WP 14 will inform this analysis wherever appropriate. The task will also examine potential obstacles and misalignments that might cause delays or inefficiencies, as well as critical decision points where inaction or poor timing could limit future options or lock the system into suboptimal pathways. Particular attention will be paid to gaps in coordination between early adopters and slower-moving emitters of CO2 across different industries and regions in Switzerland. The result will be a visualization of key decision moments and system dynamics during this transitional period.",
+},
+{
+  id: "T4.4.2",
+  wp: "WP 4",
+  title: "Economic value creation from CCUTS",
+  start: 1,
+  end: 18,
+  tags: ["ind_emit"],
+  orgs: [],
+  stakeholders: "Industry stakeholders; Organizations considering CCS",
+  fmt: "Interviews",
+  fmtTags: ["INT"],
+  lead: "ETHZ-SusTec, SRD, UniGe",
+  summary: "Conducting interviews with organisations considering CCS to address current economic barriers by analysing business models and decision-making processes and identifying sector-specific requirements for CCUTS deployment.",
+  desc: "To address current economic barriers in CCUTS [92, 93], ETHZ-SusTec adopts a business approach towards creating economic value in different organizations engaging with CCS. We engage in qualitative research through interviews to explore firm's sequential strategic decision-making and role of stakeholders for economic value creation in varying local contexts with possible geopolitical tensions, e.g., through analysing business models needed (and the lack of them) for enabling the potential pathway scenarios [94]. We analyse the business models and decision-making processes of organizations considering CCS, to inform the economic assumptions in T4.4.3. At the same time, we identify sector-specific requirements for CCUTS deployment, feeding this knowledge into T4.1.",
+},
+{
+  id: "T5.3.2",
+  wp: "WP 5",
+  title: "Population survey",
+  start: 24,
+  end: 48,
+  tags: ["soc_cons"],
+  orgs: [],
+  stakeholders: "Citizens/public",
+  fmt: "Surveys",
+  fmtTags: ["SUR"],
+  lead: "UniBe-IPW, INFRAS, SRD, PSI-LEA",
+  summary: "",
+  desc: "Based on the previous task, informed by T5.1 and T5.2 and the implementation projects led by INFRAS/SRD (WP 14 and WP 11), a large-scale population survey will be developed. It will address three crucial dimensions. a) Assessing awareness and knowledge (gaps), given that CDR technologies and alternatives to avoid hard-to-abate emissions are likely unknown to large parts of the population, b) Perception of trade-offs: CDR technologies may be perceived by citizens as the easy way out, e.g., solving the problem of hard-to-abate emissions technologically and not need change behaviour, while a more thorough discussion of the issue may reveal trade-offs, c) Assessing preferences: Considering the different technological options and trade-offs, actors are faced with multidimensional decisions [112], involving pros and cons, which need to be weighed against each other [114]. The survey uses tools to investigate individual decisions in this context, namely, to shed light on what types of CDR are preferred under which conditions.",
+},
+{
+  id: "T9.1",
+  wp: "WP 9",
+  title: "Transdisciplinary approach",
+  start: 25,
+  end: 72,
+  tags: ["ind_farm", "pol_cant", "pol_fed", "pol_general"],
+  orgs: ["IP Suisse", "AgroCO2ncept", "HofLabor", "Canton of Zurich", "FOAG"],
+  stakeholders: "Farmers (contact e.g. through AgroCO2ncept and HofLabor); Policymakers; Cantonal authorities (e.g., ZH); Federal offices (e.g., FOAG); Producer organisations (e.g., IP Suisse)",
+  fmt: "Delphi/expert elicitation; regular exchange; tools from TD toolbox",
+  fmtTags: ["INT", "COM"],
+  lead: "ETHZ-AECP, Agroscope-NBAM, ETHZ-WFSC",
+  summary: "",
+  desc: "We will involve different stakeholders in a transdisciplinary process. First, we will involve farmers in the development of the modelling approaches (also in T1.1.1-1.1.4), e.g. by involving them in the prioritisation of specific GHG mitigation approaches and their farm-level costs and benefits, and by eliciting and integrating farmers' preferences and perceptions. Throughout the process of WP 1 and WP 9, we will maintain a regular exchange with farmers. This will be done by contacting individual farmers (e.g. through AgroCO2ncept and HofLabor), we will work closely with producer organisations (e.g. IP Suisse). We are also engaging and surveying farms that are not yet engaged in climate change mitigation, for example to learn more about barriers to adoption. We are also involving administration and policy, e.g. the Canton of Zurich and the FOAG, to jointly develop the policy instruments to be considered and the outcome dimensions that are relevant in WP 9. The transdisciplinary work with farmers and policymakers will make use of various tools from the TD net toolbox (e.g. Delphi, Scenario Integration, Theory of Change and Multi-Stakeholder Discussion Group, see e.g. [124] for applications) and will run through all phases of the project and process. The transdisciplinary approaches in this project can be divided into two main tasks, i.e. modelling a set of measures for (1) the Swiss agricultural production sector (in T9.2) and (2) the broader Swiss agri-food system (in T9.3).",
+},
+{
+  id: "T9.1.1",
+  wp: "WP 9",
+  title: "Co-design of policy options and assessment criteria for the agricultural production sector",
+  start: 25,
+  end: 36,
+  tags: ["ind_farm", "pol_cant", "pol_fed", "pol_general"],
+  orgs: ["IP Suisse", "AgroCO2ncept", "HofLabor", "Canton of Zurich", "FOAG"],
+  stakeholders: "Farmers (contact e.g. through AgroCO2ncept and HofLabor); Policymakers; Cantonal authorities (e.g., ZH); Federal offices (e.g., FOAG); Producer organisations (e.g., IP Suisse)",
+  fmt: "Co-design/co-creation sessions",
+  fmtTags: ["CoCr"],
+  lead: "ETHZ-AECP, Agroscope-NBAM, ETHZ-WFSC",
+  summary: "",
+  desc: "In collaboration with the above stakeholders, we will co-develop different policy instruments and policy mixes to be applied within an agricultural sector model (T9.2). This will allow us to assess their effectiveness in terms of GHG emission reductions, economic costs and benefits, as well as their wider impacts on farm incomes, food production and environmental dimensions beyond GHG emissions. Policy instruments to be discussed in this process will include carbon markets [125], carbon taxes (e.g. [126], carbon pricing (e.g. [127]), support for social learning through farmer networks [128], results-based payment schemes [129] and targeted subsidy schemes, and combinations thereof. Note that the final selection of policy instruments will be based on the results of T1.1.1. and will be derived in transdisciplinary processes. This approach will result in tangible inputs to our modelling that will guide policy decisions and the development of comprehensive and effective GHG mitigation policies for Swiss agriculture.",
+},
+{
+  id: "T9.1.2",
+  wp: "WP 9",
+  title: "Designing scenarios for food system GHG mitigation pathways",
+  start: 36,
+  end: 72,
+  tags: ["pol_general"],
+  orgs: [],
+  stakeholders: "Policymakers; Administration",
+  fmt: "Delphi; scenario integration",
+  fmtTags: ["INT"],
+  lead: "ETHZ-AECP, Agroscope-NBAM, ETHZ-WFSC",
+  summary: "",
+  desc: "We will integrate the results of WP 1 on climate change mitigation into the Swiss Sustainable Food System model (SWISSfoodSys). To this end, we will apply transdisciplinary approaches such as Delphi and scenario integration (e.g. [130], see also [131] for applications) within WP 1 to derive storylines and scenarios that integrate knowledge from production, processing, retail to consumer to inform the modelling steps undertaken. We will also engage administration and policy makers as outlined above to identify policy instruments and outcome dimensions. The results of this task will feed into T9.2 and T9.3.",
+},
+{
+  id: "T9.4",
+  wp: "WP 9",
+  title: "Synthesis and Outreach",
+  start: 60,
+  end: 72,
+  tags: ["ind_farm", "pol_general", "pol_fed", "ind_general", "gen"],
+  orgs: [],
+  stakeholders: "Farmers; Policymakers; Federal offices; Industry; Stakeholders (general)",
+  fmt: "Communication; Webinars; Seminars; Policy/industry briefs",
+  fmtTags: ["COM", "WEB"],
+  lead: "ETHZ-AECP, Agroscope-NBAM, ETHZ-WFSC",
+  summary: "",
+  desc: "T.9.4 provides an overarching platform for the coherent communication of key findings to other WPs, policy makers and other stakeholders. This task will also facilitate stakeholder interaction using different transdisciplinary approaches (see also T1.5). The results of WP 9 will also enable policy makers and stakeholders to understand the potential synergies and trade-offs of GHG mitigation instruments in the food system. In T9.4 we will produce policy, farmer and industry briefs in German and French (e.g. via Agrarpolitik Blog and Swiss Agricultural Research), produce material for national media (e.g. farmers' newspapers), disseminate findings through seminars at federal offices, webinars and other events aimed at policy makers, and through targeted actions in administration and the main policy platforms. We will present the results of different policy instruments and policy mixes on different outcome dimensions (e.g. GHG emission reduction, food production and further dimensions defined in transdisciplinary research steps) in a way that facilitates decision making for policy makers.",
+},
+{
+  id: "T10.5",
+  wp: "WP 10",
+  title: "Assessment of Dissemination",
+  start: 24,
+  end: 36,
+  tags: ["ind_forest"],
+  orgs: ["S-WIN"],
+  stakeholders: "Key stakeholders from the construction and timber industries",
+  fmt: "Workshop",
+  fmtTags: ["WS"],
+  lead: "CLB, WSL-RES, Empa-TSL, S-WIN",
+  summary: "",
+  desc: "In collaboration with the Swiss Wood Innovation Network (S-WIN), a workshop with key stakeholders from the construction and timber industries will be performed. This workshop will serve as a reality check for the technology's readiness and a platform for dissemination to potentially interested companies. The insights gained on industrial implementation barriers and opportunities will be fed back into the biomass framework of WP 2 to refine its models",
+},
+{
+  id: "T11.1.1",
+  wp: "WP 11",
+  title: "Initial game-workshop with researchers and partners",
+  start: 1,
+  end: 6,
+  tags: ["ind_biomass", "res_experts"],
+  orgs: [],
+  stakeholders: "Key stakeholders with overview knowledge on biomass sourcing and utilization in CH",
+  fmt: "Game, co-creation",
+  fmtTags: ["CoCr"],
+  lead: "SRD, Empa-TSL, WSL-RES, Biomasse Suisse",
+  summary: "Testing the available Carbon Cascadia game with stakeholders from within and outside the consortium to identify missing elements to map biomass cascades.",
+  desc: "We will test the existing Carbon Cascadia game with researchers from the ACHIEVE consortium, especially WP 2, as well as collaboration partners and key stakeholders with overview knowledge on biomass sourcing and utilization in Switzerland. During the game workshop, participants identify missing elements required to map biomass cascades (co-creative mapping). Game results and learnings are discussed and documented and based on the inputs of the participants and the foci in WP 2, we will draft a longlist of stakeholder groups and potential participants for T11.2. The stakeholders are selected to include different biomass source sectors (e.g., forestry, agriculture), as well as key sectors along the use cascades.",
+},
+{
+  id: "T11.1.3",
+  wp: "WP 11",
+  title: "Co-development plan",
+  start: 6,
+  end: 9,
+  tags: ["ind_biomass"],
+  orgs: [],
+  stakeholders: "Stakeholders involved in T11.1.1",
+  fmt: "Co-creative game workshops",
+  fmtTags: ["WS", "CoCr"],
+  lead: "SRD, Empa-TSL, WSL-RES, Biomasse Suisse",
+  summary: "Drafting a detailed plan for the co-development of the game, in close exchange with stakeholders involved in T11.1.1. Plan includes whom to involve at which point in time, contingent on prior outputs and T11.1.1",
+  desc: "We will draft a more in-depth plan for the co-development of Carbon Cascadia Switzerland. This is done in close exchange again with researchers and key stakeholders involved in T11.1.1. The plan includes a detailed time plan, the best cadence in the co-creation process, i.e., and which stakeholders and researchers to involve at which point of time to ensure an effective and efficient co-creation process and the beneficial inputs for the research in WP 2 and WP 5, as well as for the stakeholders involved. I.e., we will decide whether we first adapt and amend the card deck to Switzerland with inputs from research before further co-creative play rounds with stakeholders or directly engage in adapting and amending as part of further play rounds. These are contingent decisions based on the gaps identified in T11.1.2, as well as the experiences made by stakeholders and researchers in T11.1.1.",
+},
+{
+  id: "T11.2.1",
+  wp: "WP 11",
+  title: "Expanded Stakeholder identification and recruitment",
+  start: 10,
+  end: 18,
+  tags: ["pol_general", "ind_biomass"],
+  orgs: [],
+  stakeholders: "Stakeholders from policy and administration; biomass-related collaboration partners of WP 2 and WP 4; practitioners and experts along biomass value chains",
+  fmt: "outreach to stakeholders for game workshop",
+  fmtTags: ["COM", "WS"],
+  lead: "SRD, Empa-TSL, WSL-RES",
+  summary: "Identifying stakeholders to be invited for the game workshops. This includes stakeholders from policy and administration (via INFRAS), and biomass-related collaboration partners of WP 2 and WP 4, as well as further practitioners and experts along biomass value chains identified and invited in synergy with the KTT-WP, Swiss Carbon Removal Platform (via SRD), Biomasse Suisse, and other transfer partners and multiplicators.",
+  desc: "Based on the co-development plan, we will identify stakeholders (shortlist) to be invited for co-creative game workshops. We will reach out to stakeholders from policy and administration (via INFRAS), and biomass-related collaboration partners of WP 2 and WP 4, as well as further practitioners and experts along biomass value chains identified and invited in synergy with the KTT-WP, Swiss Carbon Removal Platform (via SRD), Biomasse Suisse, and other transfer partners and multiplicators.",
+},
+{
+  id: "T11.2.2",
+  wp: "WP 11",
+  title: "Iterative game workshops and adaptation of serious game prototype",
+  start: 12,
+  end: 36,
+  tags: ["ind_biomass"],
+  orgs: [],
+  stakeholders: "Stakeholders (complementary)",
+  fmt: "Iterative, co-creative game workshops",
+  fmtTags: ["WS", "CoCr"],
+  lead: "SRD, Empa-TSL, WSL-RES",
+  summary: "Iterative game workshops with the selected stakeholders, complemented by updated from WP2. Steps will be documented and include learningas and results from the workshops to both improve the game and feed information back to WP2.",
+  desc: "This activity includes at least three iterative game workshops with complementary stakeholders and researchers as well as exchange transfer from other WPs (e.g., on biomass cascades affecting or requiring value-chains in agriculture or CCUTS-related infrastructure). The game workshops will be complemented in updates from WP 2. We will document all steps (e.g. decisions made) during the game workshop through observation and the collected material (game cards). The learnings and results are -benefits, barriers, opportunities and trade-offs. Furthermore, we will again provide the opportunity to add missing cards ad-hoc if they are missing for a cascade raised by a participant. These insights are consolidated and transferred back into the biomass framework development in WP 2 and are compiled as a co-created SWOT analysis of selected cascades. As output, we will iteratively co- -in-progress serious game with a topical focus on biomass pathways in Switzerland, building on the original Carbon Cascadia game. EO is an increased system understanding and knowledge of state of art research findings on biomass utilization cascades and especially carbon cascades in key stakeholders, leading to an increased societal readiness. Furthermore, the biomass framework developed in WP 2 is grounded in and enriched by stakeholder perspectives.",
+},
+{
+  id: "T11.3.1",
+  wp: "WP 11",
+  title: "Deliberative game workshop with policy-relevant stakeholders",
+  start: 30,
+  end: 36,
+  tags: ["pol_general"],
+  orgs: [],
+  stakeholders: "Policy stakeholders",
+  fmt: "Co-creative game workshops",
+  fmtTags: ["WS", "CoCr"],
+  lead: "SRD, INFRAS",
+  summary: "",
+  desc: "We will play the advanced prototype of the serious game with policy stakeholders (e.g. from public administration, are related to biomass-related policy making and regulation. The aim of this workshop will be the identification and discussion of policy gaps and regulatory uncertainties related to selected biomass cascades identified as relevant for pathways to net zero GHG emissions based on the research in WP 2 and WP 5. Feedback by the participants contributes to the development of the final version of the game (T11.4).",
+},
+{
+  id: "T11.3.2",
+  wp: "WP 11",
+  title: "Derivation of policy design options",
+  start: 30,
+  end: 44,
+  tags: ["pol_general"],
+  orgs: [],
+  stakeholders: "Policy stakeholders",
+  fmt: "Communication",
+  fmtTags: ["COM"],
+  lead: "SRD, INFRAS",
+  summary: "",
+  desc: "Building on the transdisciplinary mapping and sensemaking processes in T11.1-11.2, as well as T11.3.1, we will synthesize the findings into policy design options to inform politically feasible biomass-based CDR and cascading use strategies. The policy design options, and related recommendations will address, where possible, both federal and cantonal levels, with a particular focus on integrating insights into existing and emerging policy frameworks such as the LTCS, the Net-Zero Roadmap, and cantonal biomass or energy strategies. Outputs will be coordinated with WP 2 to ensure alignment with the technical and environmental biomass pathway assessments and will be disseminated in collaboration with KTT activities. Also, outputs are coordinated with policy briefs in WP 14 (D14.3). This has the EO to increase social readiness level (see WP 15 for ARL framework) towards the development and implementation of biomass strategies and related policies.",
+},
+{
+  id: "T12.3",
+  wp: "WP 12",
+  title: "Cross-sectorial workshop",
+  start: 24,
+  end: 60,
+  tags: ["ind_emit", "ind_forest"],
+  orgs: [],
+  stakeholders: "Chemical and construction industries (both Swiss and European)",
+  fmt: "Workshop",
+  fmtTags: ["WS"],
+  lead: "Empa-TSL, ETHZ-EPSE, dsm-firmenich, Biomasse Suisse",
+  summary: "",
+  desc: "A workshop will be organized with participation from the chemical and construction industries (both Swiss and European) to present and discuss preliminary results from the prospective model on the availability and supply of renewable chemicals and materials. The workshop will also address the challenges, risks, and benefits of bio-based and CO2-based chemicals and materials and identify existing knowledge gaps. As a transdisciplinary event, the workshop will help reveal key leverage points such as policy measures, material and product innovations, technical and economic challenges, and opportunities for cross-sector collaboration to support progress toward net-zero targets (hotspot analysis). The insights gained will inform the further development of the prospective model. ETHZ-EPSE, as a member of the SWEET Consortium reFuel.ch, will coordinate closely with reFuel in advance  to ensure effective collaboration. In addition, we will be in close collaboration with the SWEET Consortium reFuel.ch (ETHZ-EPSE is a member of reFuel), Biomasse Suisse (please see WP 2, LoS), ccLoop and other relevant initiatives. The workshop also aims to serve as a platform for initiating concrete collaborations between the chemical and construction industries, with the goal of creating a shared value chain for the use of renewable resources in achieving net-zero goals.",
+},
+{
+  id: "T13.5.1",
+  wp: "WP 13",
+  title: "Overall communication activities",
+  start: 6,
+  end: 36,
+  tags: ["soc_local", "soc_cons", "pol_general", "pol_muni"],
+  orgs: [],
+  stakeholders: "information exchange: (1) local residents and stakeholders affected by the implementation phase activities (2) audiences across storage potential. Communication on local, regional and national levels: , (a) the general public, (b) institutional stakeholders with key interests in the activities and results of the project, including regulatory stakes, and (c) local stakeholders.",
+  fmt: "Dialogue/information exchange; Communication activities",
+  fmtTags: ["COM"],
+  lead: "ETHZ-SED, SRD",
+  summary: "Dialog-based information exchange with the public on two levels: (1) local residents and stkaeholders that directly notice the activities; (2) audiences across Switzerland; a) the general public, b) institutional stakeholders and c) local stakeholders. Done in coordination with WP8 (KTT).",
+  desc: "Ensure a proactive, dialog-based information exchange, in line with the communication plan developed in Phase 1. Emphasis will be placed on the exchange with local residents and stakeholders for whom the implementation phase activities will be most noticeable and relevant. A secondary communication layer addresses target audiences across Switzerland with an interest in Switzerland's domestic geological CO2 storage potential. Communication activities on the local, regional and national levels, with focuses on (a) the general public, (b) institutional stakeholders with key interests in the activities and results of the project, including regulatory stakes, and (c) local stakeholders. These activities will be done in coordination with the WP 8.",
+},
+{
+  id: "T13.5.2",
+  wp: "WP 13",
+  title: "Citizen dialogue event in Trüllikon",
+  start: 6,
+  end: 36,
+  tags: ["soc_local", "pol_muni"],
+  orgs: ["Commune of Trüllikon"],
+  stakeholders: "Local residents of Trüllikon",
+  fmt: "Surveys; Citizen dialogue event",
+  fmtTags: ["SUR", "CD"],
+  lead: "ETHZ-SED, SRD",
+  summary: "Local stakeholder engagement by facilitating a citizen dialog event in Trüllikon to ensure the dissemination of first-hand information. Insights will be used to document citizen views on CITru.",
+  desc: "Commence the local stakeholder engagement as early in this phase as possible to facilitate early-stage dialog and participation. SRD, coordinated with ETHZ-SED and the commune of Trüllikon, will conceptualize, organize and facilitate a citizen dialog event in the municipality of Trüllikon providing the public with transparent information on the findings of Phase 1 and the planned activities in the coming months. The proven format of \"dialog stations\" will allow the participants to obtain first-hand information on relevant aspects from the CITru experts and to exchange on questions, concerns and inputs in small groups. The documentation of the discussions and a short post-event survey will be incorporated in a bri views on CITru.",
+},
+{
+  id: "T14.1.2",
+  wp: "WP 14",
+  title: "Qualitative evaluation of the policy gap",
+  start: 16,
+  end: 24,
+  tags: ["res_experts", "pol_general"],
+  orgs: [],
+  stakeholders: "Experts on implementation",
+  fmt: "Expert interviews",
+  fmtTags: ["INT"],
+  lead: "INFRAS, SRD",
+  summary: "Identifying policy gaps hindering the implementation of CCUTS technologies and solutions on the federal and cantonal, and where necessary on municipal levels. Qualitative gap evaluation through structured policy anaylsis and complemented by expert interviews, next to comparing Swiss policies with relevant international benchmarks.",
+  desc: "A critical component of this task is the identification of policy gaps that hinder the widespread adoption, financing and implementation of selected technologies and solutions. The research will assess where existing policies may fall short, be misaligned, or create unintended barriers to decarbonization related to industry and built-up of relevant infrastructure. We consider both the federal and cantonal levels, and where necessary also municipal levels of the Swiss regulatory landscape. The findings from this policy gap analysis will serve as a foundation for later stages of stakeholder engagement and policy recommendation development. The qualitative policy gap evaluation will be carried out through a structured analysis of existing policies against predefined criteria such as: policy clarity, coherence across governance levels, regulatory certainty, financial support mechanisms, and implementation feasibility. Key sources include legal texts, strategic plans, subsidy programs, and sectoral guidelines. This analysis will be complemented by assessments through expert interviews, allowing us to identify de facto (not just de jure) implementation barriers. We will also compare Swiss policies with relevant international benchmarks (e.g. EU CCS Directive, CRCF) to highlight gaps or misalignments.",
+},
+{
+  id: "T14.2.1",
+  wp: "WP 14",
+  title: "Consultations with policy-relevant stakeholders to discuss and validate policy gaps",
+  start: 6,
+  end: 24,
+  tags: ["pol_fed", "pol_cant", "ind_general", "ind_assoc", "soc_ngo", "pol_intl"],
+  orgs: ["Canton of Zurich", "VBSA"],
+  stakeholders: "Federal and cantonal authorities with focus on CPs (e.g., Canton of Zurich); Industry representatives; Experts from governmental and non-governmental organizations (e.g. VBSA); relevant international stakeholders (e.g. from neighbouring countries in the context of CCUTS infrastructure)",
+  fmt: "semi-structured expert Interviews; Consultation",
+  fmtTags: ["INT"],
+  lead: "INFRAS, SRD",
+  summary: "Consultation process via semi-structured interviews with key policy stakeholders from federal and cantonal authorities, focusing on collaboration partners. Building on past and ongoing policy discussions and roundtables.",
+  desc: "Following the review of existing policies, structured consultations will be conducted with key policy stakeholders to validate findings and gather insights on the policy landscape. The consultation process will engage federal and cantonal authorities, with a particular focus on collaboration partners such as the Canton of Zurich, as well as selected industry representatives, experts from governmental and non-governmental organizations (e.g. VBSA), and relevant international stakeholders where appropriate (e.g. from neighbouring countries in the context of CCUTS infrastructure). Both for T14.2.1 and T14.3, we also will build on insights from past and ongoing policy discussions and round tables, such as CDR- and CCS-related policy design sprints, e.g., those hosted by FOEN and the City of Zurich (2023/24) and those co-facilitated by SRD, ETH and Expedition Zukunft (2024/25). The primary method of engagement will be semi-structured expert interviews, which will facilitate an in-depth discussion on the perception of current policies, regulatory challenges, and potential areas for improvement. The consultation process will also serve to assess stakeholders' perspectives on modelling assumptions used in related tasks (in WP 5), such as policy design choices, cost assumptions, and feasibility assessments. It will also feed into the project framing document to be developed in WP 7. These insights will ensure that the research aligns with the priorities and expectations of policymakers, thereby increasing the policy relevance and applicability of the modelling findings from WP 5.",
+},
+{
+  id: "T14.2.2",
+  wp: "WP 14",
+  title: "Consultations with policy stakeholders on selected technologies for policy gap analysis",
+  start: 6,
+  end: 12,
+  tags: ["pol_general", "gen"],
+  orgs: [],
+  stakeholders: "Stakeholders (general)",
+  fmt: "Interviews; Surveys; Consultation",
+  fmtTags: ["INT", "SUR"],
+  lead: "INFRAS, SRD",
+  summary: "Including stakeholders in selection and prioritization of technologies and pathways to be analysed, based on a two-step approach. First, creation of an initial longlist of relevant technologies and solutions, drawing from national documents and international best practices. Second, inviting stakeholders to evaluate and prioritize technologies during interviews and through a short survey.",
+  desc: "A key element of this consultation process will be the early inclusion of stakeholders in the selection and prioritization of the technologies or pathways to be analysed in the areas of industry decarbonization, CCS, and CDR methods (see T14.1). This participatory process will be based on a two-step approach: First, an initial longlist of relevant technologies/pathways and solutions (e.g. CCS for cement and waste incineration, biochar, DAC, methane inhibitors in livestock farming, BECCS from wood waste) will be compiled through desk research and in coordination with WP 3, WP 4 and WP 5, ensuring transfer of insights and pathways developed from the research WPs. This longlist will draw from existing national docuements such as teh SFOE's \"CO2-Speicherpotenziale der Schweiz\" (2023) [162], the Net-Zero Roadmaps from industry associations (e.g. Cemsuisse, VBSA), and international best practices. Second, stakeholders will be invited to evaluate and help prioritize technologies from this list during interviews and through a short survey. The prioritization will be based on predefined decision criteria, including mitigation potential, infrastructure and regulatory needs, and compatibility with existing cantonal or sectoral strategies. The results of this participatory prioritization will directly inform the policy option development in T14.3 and relayed back to the research WPs. Early engagement with policy stakeholders is also crucial for integrating their perspectives into WP 5. This iterative process will help refine modelling assumptions, incorporate feedback on regulatory frameworks, and ensure the alignment of activities in the research WPs with real-world policy challenges.",
+},
+{
+  id: "T14.3.1",
+  wp: "WP 14",
+  title: "Co-creating design options in expert workshops",
+  start: 16,
+  end: 40,
+  tags: ["pol_fed", "pol_cant", "ind_general", "res_consortia", "soc_ngo"],
+  orgs: ["Canton of Zurich"],
+  stakeholders: "broad network of stakeholders: federal and cantonal policymakers; industry leaders; research institutions; non-governmental organizations; advocacy groups",
+  fmt: "Workshops; Co-design/co-creation sessions",
+  fmtTags: ["WS", "CoCr"],
+  lead: "INFRAS, SRD",
+  summary: "At least one workshop for industry, CDR and for CCUTS to bring together broad network of stakeholders. Those include federal and cantonal policymakers, industry leaders, research institutions, NGOs and advocacy groups. Workshops are used to co-create and evaluate policy interventions. Co-creation in close alignment with research WPs. Insights feed back into research WPs.",
+  desc: "To facilitate effective co-design, at least one dedicated workshop will be organized for industry (aligned with WP 5 and WP 3), CDR (lead by SRD, aligned with WP 3 and WP 4) as well as for CCUTS (aligned with WP 4). These workshops will bring together a broad network of stakeholders, including federal and cantonal policymakers, industry leaders, research institutions, non-governmental organizations and advocacy groups. Here, we can draw on the broad ecosystem of collaboration partners in our consortium, including the Swiss Carbon Removal Platform (via SRD) and public authorities such as the Canton of Zurich. The aim is to foster a participatory environment where stakeholders can collectively identify viable policy interventions, evaluate their feasibility, and outline implementation strategies. A crucial aspect of this task will be ensuring that the policy design options are not only theoretically sound but also practical and implementable within the Swiss regulatory and economic context. The policy solutions will focus on mechanisms that address the identified gaps, support technological adoption and demand-side responses, assure sustainable financing and align with Switzerland's broader climate goals. To give illustrative examples of the potential output of policy design options, such mechanisms may include: \n- Introducing CO2 storage obligation quotas for certain industries (as previously explored in the SCCER Joint Activity scenarios [164]; \n- Expanding incentives for pilot DAC plants, building on the Swiss DAC pilot deployment co-funded by Innosuisse and SFOE; \n- Aligning cantonal construction permits with industrial carbon management regulations (e.g. streamlined permitting for retrofitting cement kilns with CCS, as discussed, e.g., in the Canton of Aargau's energy strategy, 2023 [165]).  \nFurthermore, the policy design options need to be co-created in close exchange with scenarios and pathways research and development in the research WPs. This is to ensure that the policy options are built on scientifically feasible scenarios and implementation options contributing to net-zero emissions. At the same time, insights from the co-creation feeds back to the research WPs to inform problem framings and questions coming from the policy perspective. This is ensured through close alignment of both the prioritization process in T14.2.2 and the expert workshops with other KTT activities, as well as direct transfer from WP 3 and WP 14 (biomass pathways & framework) and WP 4 (CCUTS pathways) facilitated by SRD.",
+},
+{
+  id: "T14.3.2",
+  wp: "WP 14",
+  title: "Formulating policy briefs summarizing the co-created policy design options",
+  start: 32,
+  end: 48,
+  tags: ["pol_general", "ind_general"],
+  orgs: [],
+  stakeholders: "Industry, CCUTS, NET: Policymakers, public authorities, sector stakeholders",
+  fmt: "communication: policy briefs",
+  fmtTags: ["COM"],
+  lead: "INFRAS, SRD",
+  summary: "Developing and disseminating policy briefs summarizing findings for industry, CCUTS, NET.",
+  desc: "Policy briefs will serve as key outputs to inform Swiss policymakers, public authorities, and sector stakeholders about practical, evidence-based policy design options that can address the identified gaps and support the implementation of hard-to-abate emission reduction. Each policy brief (for industry, CCUTS, NET) will summarize co-created design options, including their rationale, feasibility within the Swiss legal and institutional context, and implementation considerations. Topics may include, for example, an (updated) policy roadmap for scaling CCS infrastructure in the Swiss cement sector, or policy design options for integrating CDR such as DAC into the Swiss ETS; Policy briefs will be tailored to the respective levels of decision-making (federal, cantonal, sectoral), and disseminated through the KTT framework led by ETHZ-SusTec. A summary of policy briefs will be communicated via a synthesis report as part of the integration WP (WP 7) and in coordination with WP 9 (implementation project on agricultural policies).",
+},
+{
+  id: "T14.4.2",
+  wp: "WP 14",
+  title: "Consultations with cantonal stakeholders in the cantons of Zurich and Zug",
+  start: 22,
+  end: 32,
+  tags: ["pol_cant"],
+  orgs: ["Canton of Zurich", "Canton of Zug"],
+  stakeholders: "Relevant cantonal agencies of Zurich and Zug (e.g., environmental offices, energy departments)",
+  fmt: "Semi-structured interviews; dialogue sessions",
+  fmtTags: ["INT", "COM"],
+  lead: "INFRAS, SRD, Zh-AWEL, Zg-AU",
+  summary: "Using semi-structured interviews and dialogue sessions with cantonal agencies to include cantonal perspectives on the cantonal policy gap, national and EU policy alignment and practical implementation pathways for decarbonization strategies.",
+  desc: "Building on T14.2, semi-structured interviews and dialogue sessions will be held with relevant cantonal agencies (e.g. environmental offices, energy departments). The consultations will focus on cantonal perspectives on the cantonal policy gap, national and EU policy alignment, and practical  implementation pathways for decarbonization strategies. A key aspect of consultations is the selection of the prioritized technologies to be focused on.",
+},
+{
+  id: "T14.4.3",
+  wp: "WP 14",
+  title: "Workshops to co-create design options to address hard-to-abate emissions in selected technologies/applications",
+  start: 30,
+  end: 48,
+  tags: ["pol_cant"],
+  orgs: ["Canton of Zurich", "Canton of Zug"],
+  stakeholders: "Canton of Zurich; Canton of Zug",
+  fmt: "Co-creation workshop",
+  fmtTags: ["WS", "CoCr"],
+  lead: "INFRAS, SRD, Zh-AWEL, Zg-AU",
+  summary: "",
+  desc: "Drawing from T14.3, one dedicated co-creation workshop will be conducted with the Cantons of Zurich and Zug to develop tailored policy recommendations. These workshops will focus on identifying regulatory levers, implementation barriers, and actionable pathways at the cantonal levels. The process will be informed by modelling insights from WP 5 and infrastructure analyses from WP 4. Each case study will result in a short, policy-oriented report summarizing key findings and policy design options. These deliverables will contribute to the broader communication and dissemination strategy and serve as input into national-level policy dialogues.",
+},
+{
+  id: "T15.1.2",
+  wp: "WP 15",
+  title: "Validating ARL modifications through expert consultation",
+  start: 16,
+  end: 18,
+  tags: ["pol_fed", "ind_assoc", "pol_cant"],
+  orgs: ["SFOE", "Swissmem", "Canton of Zurich", "Canton of Aargau"],
+  stakeholders: "representatives from institutions such as the SFOE, Swissmem, and additional actors including cantonal authorities (e.g., from Zurich or Aargau)",
+  fmt: "expert consultations: semi-structuredInterviews; feedback rounds",
+  fmtTags: ["INT", "CoCr"],
+  lead: "INFRAS, Zh-AWEL, Zg-AU, Ge-DDC",
+  summary: "Testing the conceptual robustness of the ARL framework and ensure representation of key adoption drivers and risks. Targeted expert consultations via semi-structured interviews and feedback rounds with representatives from institutions such as SFOE, Swissmem, and additional actors including cantonal authorities (e.g., from Zurich or Aargau)",
+  desc: "We conduct targeted expert consultations to validate the adapted ARL framework and ensure its relevance and applicability in the Swiss context. These consultations will include semi-structured interviews and feedback rounds with representatives from institutions such as the SFOE, Swissmem, and additional actors including cantonal authorities (e.g., from Zurich or Aargau). The aim is to test the conceptual robustness of the framework and to ensure that key adoption drivers such as infrastructure needs, regulatory clarity, and public acceptance are appropriately represented for different technologies. Special attention will be given to identifying adoption-specific risks not yet well captured in the existing framework, such as those tied to federal-cantonal coordination, public participation requirements in the direct-democratic system, or sectoral decarbonization targets.",
+},
+{
+  id: "T15.2.1",
+  wp: "WP 15",
+  title: "Selection of analysed technologies",
+  start: 18,
+  end: 22,
+  tags: ["pol_general", "ind_general"],
+  orgs: [],
+  stakeholders: "Policy; Industry",
+  fmt: "Expert Interviews",
+  fmtTags: ["INT"],
+  lead: "INFRAS",
+  summary: "Analysing technologies through the lens of the ARL framework. Selection of technologies is based on research WPs and consultation of selected stakeholders from policy and industry (through targeted expert interviews) to ensure that relevant technologies are selected.",
+  desc: "Based on T15.1, this task analyses selected technologies in industry through the lens of the ARL framework. The selection of the technologies to be analysed is based on different criteria. We consider the relevance of technologies for mitigation of hard-to-abate emissions. The case selection is established with other consortium members from the research WPs and with selected stakeholders from policy and industry (through targeted expert interviews). With this last step, we ensure that we pick technologies for which we can collect relevant datapoints from the research WPs, and which are of relevance also to policy and industry stakeholders. Technologies that may be relevant include DAC or other CDR technologies, green hydrogen projects (e.g., Hydrospider), efforts to develop low-carbon cement through advanced technologies (e.g., Holcim), hydrogen-based steel production (SwissSteel), industrial waste recycling to reduce carbon emissions, or pilot projects in Power-to-X (PtX) to convert renewable electricity into fuels for industrial use, or CCS approaches such as CO2 storage in saline aquifers in Switzerland, CO2 capture at cement plants, or CO2 transport via pipeline within Switzerland. To analyse the selected technologies, we proceed in two steps.",
+},
+{
+  id: "T15.3.1",
+  wp: "WP 15",
+  title: "Evaluation and scoring of ARL indicators for each selected technology",
+  start: 32,
+  end: 46,
+  tags: ["pol_fed", "ind_assoc", "ind_general"],
+  orgs: ["SFOE", "Swissmem"],
+  stakeholders: "Policymakers; Industry; e.g., policymakers from SFOE, Swissmem, and industry representatives",
+  fmt: "Surveys",
+  fmtTags: ["SUR"],
+  lead: "INFRAS",
+  summary: "",
+  desc: "In this task, we will synthesize the insights obtained from T15.2 and evaluate the readiness levels of selected technologies by using a transparent expert judgment process. For each technology, we will assess each of the four core ARL dimensions (Value Proposition, Market Acceptance, Resource Maturity, License to Operate) based on the data and findings gathered in T15.2 (and under consideration of any changes in the conceptual framework performed in T15.1). Methodologically, we evaluate the readiness levels by evaluating ARL indicators on an ordinal scale from low (1) to high (9) through our transparent expert judgement process. We base such judgement on data points collected in T15.2. To ensure external validity of our evaluation, we conduct a stakeholder survey with selected actors from policy and industry. For example, policymakers from SFOE, Swissmem, and industry representatives will provide input on the license to operate dimension, which includes regulatory concerns like permitting processes. We also allocate the degree of uncertainty (e.g., from low to high) and highlight for which ARL indicators there is a lack of consensus amongst stakeholders.",
+},
+{
+  id: "T15.4.2",
+  wp: "WP 15",
+  title: "Co-creating the ARL toolkit with stakeholders",
+  start: 40,
+  end: 48,
+  tags: ["pol_general", "ind_general"],
+  orgs: [],
+  stakeholders: "Stakeholders from policy and indutry",
+  fmt: "Expert workshop",
+  fmtTags: ["WS", "INT"],
+  lead: "INFRAS, Zh-AWEL, Zg-AU, Ge-DDC",
+  summary: "",
+  desc: "The toolkit is developed in co-creation with stakeholders through means of an expert workshop with actors from policy and industry. This workshop will aim to validate and refine the proposed policy design options, ensure that the toolkit addresses the practical realities of policy implementation at the federal and cantonal levels, and integrate industry feedback on what will most effectively support the uptake of novel technologies like CCS and DAC within the Swiss industrial sector. Through this co-creation process, we will develop the toolkit's final version, ensuring that it is user-friendly and accessible to decision-makers in industry and government.",
+},
+{
+  id: "T16.1.1",
+  wp: "WP 16",
+  title: "Planning and construction",
+  start: 1,
+  end: 18,
+  tags: ["ind_forest", "res_experts"],
+  orgs: [],
+  stakeholders: "experts from different fields: researchers,  engineers, architects, facility management, etc.",
+  fmt: "Close collaboration",
+  fmtTags: ["CoCr"],
+  lead: "Empa-NEST, Empa-CA, Empa-BEMC, Empa-TSL, Implenia, Zh-AWEL",
+  summary: "Planning and constructing the NEST unit based on Swiss norms and standards including close collabioration with key stakeholders to ensure leveraging existing best practices and identifying and mitigating potential risks.",
+  desc: "The planning and construction phase of the NEST process is adopted based on the Swiss Society of Engineers and Architects (SIA) standards. These phases involve comprehensive conceptual development, ensuring that all innovative materials and methods meet stringent Swiss building codes. Detailed  planning integrates sustainability and safety regulations, adhering to Swiss norms. Construction activities follow precise protocols to guarantee structural integrity and performance. Furthermore, collaboration with key stakeholders ensures that the project leverages existing best practices, setting a benchmark for future sustainable construction initiatives. The risks of Task 16.1 are primarily related to the planning and construction of the unit. Although the unit is an experimental platform, its construction needs to fulfil all the necessary steps in planning, as in a regular building. Similarly, the construction  process is prone to possible delays. These potential risks are especially relevant considering that the unit will be constructed with new, non-standardized and previously not certified materials. These risks are identified and mitigated by a close collaboration of experts from different fields: researchers,  engineers, architects, facility management, etc. In order to minimize the risks related to introduction of the novel materials, pilot projects will be carried out in parallel to planning, where the new materials will be tested in a larger scale, first in the laboratory (mockup elements) and in the next stage in full scale production (but before the actual construction) by industrial partners. The contractor has been involved part in the planning from the very initial stages in order to minimize the potential risks in the construction phase. Finally, the NEST team at Empa has an outstanding experience in planning and realization of several units in the last years, where similar challenges have been met and successfully addressed.",
+},
+{
+  id: "T16.1.2",
+  wp: "WP 16",
+  title: "Operation, demonstration and dissemination",
+  start: 18,
+  end: 48,
+  tags: ["ind_general", "soc_cons", "pol_general"],
+  orgs: [],
+  stakeholders: "Industry stakeholders; public; pilot projects with private and public sector partners",
+  fmt: "Collaboration; Communication through media channels; workshops: participating in industry conferences; pilot projects",
+  fmtTags: ["COM", "WS", "CONF"],
+  lead: "Empa-NEST, Empa-CA, Empa-BEMC, Empa-TSL, Implenia, Zh-AWEL",
+  summary: "Operational phase of the NEST unit: monitoring and evaluation for optimal performance and including feedback and lessons learned. Communication towards industry and the public via NEST tours, media channels, workshops and industry conferences. Demonstration events to foster collaborative environment next to initiating pilot projects.",
+  desc: "The operational phase of the NEST unit Beyond.Zero is crucial for validating the feasibility of the innovative materials and technologies. During this phase, the unit will be closely monitored and evaluated to ensure optimal performance. NEST tours will be organized to showcase the unit's cutting-edge features and sustainable design to industry stakeholders and the public. These tours are designed to facilitate knowledge transfer, initiate future pilot projects and inspire similar initiatives globally. Effective communication strategies will be employed to highlight the significance and impact of the Beyond.Zero unit. This includes leveraging various media channels, organizing workshops, and participating in industry conferences to disseminate findings and insights. The initiation of pilot projects is a key component of this phase, providing real-world applications and further validating the developed solutions. These pilot projects will involve collaboration with private and public sector partners to ensure scalability and market readiness. The operational phase will also focus on continuous improvement, incorporating feedback and lessons learned to refine the materials and processes. Demonstration events will be held to present the advancements and achievements of the project, fostering a collaborative environment for innovation. Overall, the success of the operational phase will pave the way for broader adoption of bio-based and carbon dioxide removing construction materials, contributing to a sustainable future.",
+},
+{
+  id: "T18.1.2",
+  wp: "WP 18",
+  title: "Stakeholder engagement and assessment of feasibility",
+  start: 6,
+  end: 18,
+  tags: ["ind_emit"],
+  orgs: [],
+  stakeholders: "Key actors from the chemical and pharmaceutical industries, such as chemical producers and chemical traders",
+  fmt: "Interviews",
+  fmtTags: ["INT"],
+  lead: "ETHZ-EPSE, ETHZ-SusTec, SCIND",
+  summary: "Assessing practicability of previously identified measures via stakeholder interviews. Stakeholder outreach supported by SCIND, targeting key actors from the chemical and pharmaceutical industries, e.g., chemical producers and chemical traders.",
+  desc: "Once the initial set of measures has been defined, we will organize a series of stakeholder interviews involving key actors from the chemical and pharmaceutical industries, such as chemical producers and chemical traders (M18.1). SCIND will leverage its extensive network to ensure broad and representative participation. These consultations will focus on assessing the practical feasibility of the proposed measures. Stakeholders will be invited to discuss perceived opportunities, potential implementation barriers, and possible unintended consequences. A key emphasis will be placed on identifying solutions that enable a strong and globally competitive Swiss chemical and pharmaceutical industry while advancing toward climate neutrality.",
+},
+{
+  id: "T19.1",
+  wp: "WP 19",
+  title: "Multi-stage modelling of the Rheintal energy system transition with CCUTS integration",
+  start: 1,
+  end: 24,
+  tags: ["pol_cant", "ind_emit", "plat"],
+  orgs: ["Round Table Bündner Rheintal 2050"],
+  stakeholders: "Partners of the \"Energiesystem Bündner Rheintal 2050\" roundtable",
+  fmt: "Data provision for model",
+  fmtTags: ["DS"],
+  lead: "Empa-UES, Gr-ANU, GEVAG, Axpo, Holcim",
+  summary: "Further development of models towards a multi-stage model to determine the cost-optimal transition paths considering all relevant CCUTS solutions. Using inputs from CPs and from partners of the \"Energiesystem Bündner Rheintal 2050\" roundtable. Linking insights closely to SWEET CoSi. Timely resolved action plan determined in close collaboration with CPs and stakeholders.",
+  desc: "Further development of the \"Energiesystem Rheintal\" models from Phase I with inputs from the collaboration partners and the partners of the \"Energiesystem Bündner Rheintal 2050\" roundtable to represent continuous evolution pathways across multiple target years \"stages\" (today, 2030, 2040, 2050), making it a Multi-Stage Model. Based on this Multis-Stage model, the cost-optimal transition paths considering all relevant CCUTS solutions will be determined. Scenarios and sensitivity analysis to capture uncertainties regarding technologies, imports, carbon market developments etc. will be closely linked to SWEET CoSi. Based on the results of this analysis, a timely resolved action plan is determined in close collaboration with the collaboration partners and stakeholders.",
+},
+];
+</script>
+<script>
+const GROUP = {}, ORG_GROUP = {};
+CATS.forEach(c => c.groups.forEach(([k,label,orgs]) => { GROUP[k] = {label, cat:c}; orgs.forEach(o => ORG_GROUP[o]=k); }));
+const CAT_GENERAL = { ind:"ind_general", pol:"pol_general" };
+
+// ---- state ----
+const state = { groups:new Set(), orgs:new Set(), formats:new Set(), broad:true, planFrom:DEFAULT_FOCUS[0], planTo:DEFAULT_FOCUS[1], start:PROJECT_START };
+function load(){ try{ const s = JSON.parse(localStorage.getItem("achieve-stakeholder-check-v2")||"null"); if(!s) return;
+  state.groups = new Set((s.groups||[]).filter(g=>GROUP[g])); state.orgs = new Set((s.orgs||[]).filter(o=>ORG_GROUP[o])); state.formats = new Set(s.formats||[]); state.broad = s.broad!==false;
+  if(s.planFrom) state.planFrom = s.planFrom; if(s.planTo) state.planTo = s.planTo; }catch(e){} }
+function save(){ try{ localStorage.setItem("achieve-stakeholder-check-v2", JSON.stringify({groups:[...state.groups],orgs:[...state.orgs],formats:[...state.formats],broad:state.broad,planFrom:state.planFrom,planTo:state.planTo})); }catch(e){} }
+
+// ---- dates ----
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function monthDate(m){ const [y,mo]=state.start.split("-").map(Number); const t=(y*12+(mo-1))+(m-1); return {y:Math.floor(t/12), m:t%12}; }
+function fmtM(m){ const d=monthDate(m); return MONTHS[d.m]+" "+d.y; }
+function currentMonth(){ const now=new Date(); const [y,mo]=state.start.split("-").map(Number); return (now.getFullYear()*12+now.getMonth())-(y*12+mo-1)+1; }
+
+// ---- matching ----
+function idKey(id){ return id.replace(/^T/,"").split(".").map(n=>parseInt(n,10)||0); }
+function cmpId(a,b){ const x=idKey(a.id), y=idKey(b.id); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]??-1)-(y[i]??-1); if(d) return d; } return 0; }
+TASKS.sort(cmpId);
+
+function matchTask(t){
+  let level=0; const reasons=[];
+  const add=(l,label,c)=>{ reasons.push({l,label,c}); if(l>level) level=l; };
+  for(const g of state.groups){
+    if(!GROUP[g]) continue;
+    const cat=GROUP[g].cat;
+    if(t.tags.includes(g)) add(3, GROUP[g].label, cat.color);
+    else if(g===CAT_GENERAL[cat.key] && t.tags.some(x=>GROUP[x] && GROUP[x].cat===cat)) add(2, GROUP[g].label, cat.color);
+    else if(CAT_GENERAL[cat.key] && g!==CAT_GENERAL[cat.key] && t.tags.includes(CAT_GENERAL[cat.key])) add(1, GROUP[CAT_GENERAL[cat.key]].label, cat.color);
+  }
+  for(const o of state.orgs){
+    const g=ORG_GROUP[o];
+    if(!g || !GROUP[g]) continue;
+    const cat=GROUP[g].cat;
+    if(t.orgs.includes(o)) add(3, o, cat.color);
+    else if(t.tags.includes(g)) add(2, GROUP[g].label+" (includes "+o+"?)", cat.color);
+    else if(CAT_GENERAL[cat.key] && t.tags.includes(CAT_GENERAL[cat.key])) add(1, GROUP[CAT_GENERAL[cat.key]].label, cat.color);
+  }
+  // dedupe reasons by label, keep highest level
+  const m=new Map(); reasons.forEach(r=>{ const p=m.get(r.label); if(!p||p.l<r.l) m.set(r.label,r); });
+  return {level, reasons:[...m.values()].sort((a,b)=>b.l-a.l)};
+}
+function results(){
+  if(!state.groups.size && !state.orgs.size) return [];
+  return TASKS.filter(inPlan).map(t=>({t, ...matchTask(t)})).filter(r=> r.level>=2 || (r.level===1 && state.broad))
+    .filter(r=> !state.formats.size || (r.t.fmtTags||[]).some(tag=>state.formats.has(tag)));
+}
+
+// ---- picker ----
+const catsEl=document.getElementById("cats");
+function countFor(g){ return TASKS.filter(t=>t.tags.includes(g)).length; }
+function countOrg(o){ return TASKS.filter(t=>t.orgs.includes(o)).length; }
+function buildPicker(){
+  catsEl.innerHTML="";
+  CATS.forEach(c=>{
+    const sec=document.createElement("section"); sec.className="cat"; sec.style.setProperty("--c",c.color);
+    const anySel=c.groups.some(([k])=>state.groups.has(k)) || c.groups.some(([,,orgs])=>orgs.some(o=>state.orgs.has(o)));
+    sec.innerHTML=`<div class="cat-head"><span class="cat-name">${c.name}</span>${c.groups.length>1?`<button class="linkbtn" data-cat="${c.key}">${anySel?"Clear all":"Select all"}</button>`:""}</div>`;
+    c.groups.forEach(([k,label,orgs])=>{
+      const g=document.createElement("div"); g.className="group"; g.dataset.search=(label+" "+orgs.join(" ")).toLowerCase();
+      g.innerHTML=`<button class="chip" style="--c:${c.color}" aria-pressed="${state.groups.has(k)}" data-g="${k}">${label} <span class="n">${countFor(k)}</span></button>`+
+        (orgs.length?`<div class="orgs">${orgs.map(o=>`<button class="chip org" style="--c:${c.color}" aria-pressed="${state.orgs.has(o)}" data-o="${o}" data-search="${o.toLowerCase()}">${o} <span class="n">${countOrg(o)}</span></button>`).join("")}</div>`:"");
+      sec.appendChild(g);
+    });
+    catsEl.appendChild(sec);
+  });
+  applySearch();
+}
+catsEl.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.g){ const k=b.dataset.g; state.groups.has(k)?state.groups.delete(k):state.groups.add(k); }
+  else if(b.dataset.o){ const o=b.dataset.o; state.orgs.has(o)?state.orgs.delete(o):state.orgs.add(o); }
+  else if(b.dataset.cat){ const c=CATS.find(x=>x.key===b.dataset.cat);
+    const anySel=c.groups.some(([k])=>state.groups.has(k)) || c.groups.some(([,,orgs])=>orgs.some(o=>state.orgs.has(o)));
+    c.groups.forEach(([k,,orgs])=>{ if(anySel){ state.groups.delete(k); orgs.forEach(o=>state.orgs.delete(o)); } else { state.groups.add(k); orgs.forEach(o=>state.orgs.add(o)); } }); }
+  update();
+});
+const searchEl=document.getElementById("search");
+function applySearch(){
+  const q=searchEl.value.trim().toLowerCase();
+  catsEl.querySelectorAll(".group").forEach(g=>{
+    const hit=!q || g.dataset.search.includes(q); g.hidden=!hit;
+  });
+  catsEl.querySelectorAll(".cat").forEach(s=>{ s.hidden=[...s.querySelectorAll(".group")].every(g=>g.hidden); });
+}
+searchEl.addEventListener("input",applySearch);
+document.getElementById("toggleAll").onclick=()=>{
+  if(state.groups.size || state.orgs.size){ state.groups.clear(); state.orgs.clear(); }
+  else { CATS.forEach(c=>c.groups.forEach(([k])=>state.groups.add(k))); Object.keys(ORG_GROUP).forEach(o=>state.orgs.add(o)); }
+  update();
+};
+
+// ---- controls ----
+const broadEl=document.getElementById("broadToggle"), pf=document.getElementById("planFrom"), pt=document.getElementById("planTo");
+broadEl.onchange=()=>{ state.broad=broadEl.checked; update(); };
+function readPlan(){ const a=parseInt(pf.value,10), b=parseInt(pt.value,10);
+  if(!(a>=1&&a<=72) || !(b>=1&&b<=72)) return;
+  state.planFrom=Math.min(a,b); state.planTo=Math.max(a,b); update(false); }
+pf.onchange=readPlan; pt.onchange=readPlan;
+document.querySelectorAll(".presets button").forEach(b=>b.onclick=()=>{ const [a,c]=b.dataset.p.split(",").map(Number); state.planFrom=a; state.planTo=c; pf.value=a; pt.value=c; update(false); });
+
+function inPlan(t){ return t.start<=state.planTo && t.end>=state.planFrom; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+// ---- format filter ----
+const fmtBtn=document.getElementById("fmtBtn"), fmtMenu=document.getElementById("fmtMenu");
+function buildFmtMenu(){
+  fmtMenu.innerHTML = `<div class="dropdown-list">` + FORMATS.map(([ab,label])=>`<label><input type="checkbox" data-fmt="${ab}" ${state.formats.has(ab)?"checked":""}> ${esc(label)}</label>`).join("") + `</div>`
+    + `<div class="dropdown-foot"><button class="linkbtn" id="fmtClearBtn" type="button">Clear</button><button class="linkbtn" id="fmtAllBtn" type="button">Select all</button></div>`;
+  fmtMenu.querySelectorAll("input[data-fmt]").forEach(cb=>cb.onchange=()=>{ cb.checked?state.formats.add(cb.dataset.fmt):state.formats.delete(cb.dataset.fmt); update(false); });
+  document.getElementById("fmtClearBtn").onclick=()=>{ state.formats.clear(); buildFmtMenu(); update(false); };
+  document.getElementById("fmtAllBtn").onclick=()=>{ FORMATS.forEach(([ab])=>state.formats.add(ab)); buildFmtMenu(); update(false); };
+}
+fmtBtn.onclick=()=>{ const willOpen=fmtMenu.hidden; fmtMenu.hidden=!willOpen; fmtBtn.setAttribute("aria-expanded", String(willOpen)); };
+document.addEventListener("click", e=>{ if(!fmtMenu.hidden && !fmtBtn.contains(e.target) && !fmtMenu.contains(e.target)){ fmtMenu.hidden=true; fmtBtn.setAttribute("aria-expanded","false"); } });
+
+// ---- render ----
+function update(rebuild=true){
+  if(rebuild) buildPicker();
+  save();
+  const R=results(); const has=state.groups.size||state.orgs.size;
+  // selection summary
+  const ss=document.getElementById("selSummary");
+  const sel=[...[...state.groups].map(g=>({k:"g",v:g,label:GROUP[g].label,c:GROUP[g].cat.color})), ...[...state.orgs].map(o=>({k:"o",v:o,label:o,c:GROUP[ORG_GROUP[o]].cat.color}))];
+  ss.innerHTML = sel.length ? sel.map(s=>`<span class="tag" style="--c:${s.c}">${esc(s.label)}<button aria-label="Remove ${esc(s.label)}" data-k="${s.k}" data-v="${esc(s.v)}">×</button></span>`).join("") : `<span style="color:var(--muted)">No stakeholders selected yet.</span>`;
+  ss.querySelectorAll("button").forEach(b=>b.onclick=()=>{ (b.dataset.k==="g"?state.groups:state.orgs).delete(b.dataset.v); update(); });
+  document.getElementById("selCount").textContent = sel.length? `${sel.length} selected` : "Nothing selected";
+  document.getElementById("toggleAll").textContent = sel.length? "Clear all" : "Show all";
+  fmtBtn.textContent = state.formats.size? `Format: ${state.formats.size} selected` : "Format: All";
+  fmtBtn.classList.toggle("is-active", state.formats.size>0);
+
+  document.getElementById("focusDates").textContent=`${fmtM(state.planFrom)} to ${fmtM(state.planTo)}`;
+  const cl=document.getElementById("countLine");
+  if(!has){ cl.innerHTML=""; }
+  else {
+    const direct=R.filter(r=>r.level===3).length, grp=R.filter(r=>r.level===2).length, broad=R.filter(r=>r.level===1).length;
+    cl.innerHTML = `${R.length} ${R.length===1?"task reaches":"tasks reach"} this selection in M${state.planFrom}–M${state.planTo}`+
+      `<small>${direct} named directly (e.g., Migros), ${grp} through the stakeholder group (e.g., food retailers)${state.broad?`, ${broad} broad (e.g., industry)`:""}.</small>`;
+  }
+
+  // timeline
+  const now=currentMonth();
+  const tl=document.getElementById("tlRows"); document.getElementById("tlPanel").hidden=!R.length;
+  const band = `<div class="plan-band" style="left:${(state.planFrom-1)/72*100}%;width:${(state.planTo-state.planFrom+1)/72*100}%"></div>`;
+  const nl = now>=1&&now<=72? `<div class="nowline" style="left:${(now-0.5)/72*100}%"></div>`:"";
+  tl.innerHTML=R.map(r=>`<div class="tl-row" data-id="${r.t.id}" role="button" tabindex="0" aria-label="${r.t.id}: ${esc(r.t.title)}, months ${r.t.start} to ${r.t.end}"><span class="tl-id">${r.t.id}</span>
+    <div class="tl-track">${band}${nl}<div class="bar l${r.level}" style="left:${(r.t.start-1)/72*100}%;width:${(Math.min(72,r.t.end)-r.t.start+1)/72*100}%" title="${esc(r.t.title)}: M${r.t.start}–M${r.t.end}"></div></div></div>`).join("");
+  tl.querySelectorAll(".tl-row").forEach(row=>{ const go=()=>{ const el=document.getElementById("task-"+row.dataset.id); if(!el) return; el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); };
+    row.onclick=go; row.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } }; });
+
+  // list
+  const list=document.getElementById("list"); document.getElementById("listH").hidden=!R.length;
+  if(!has){ list.innerHTML=`<div class="panel empty"><strong>Pick a stakeholder to start</strong>Choose one or more groups or organisations on the left. Tasks that reach them appear here in task order.</div>`; return; }
+  if(!R.length){ list.innerHTML=`<div class="panel empty"><strong>No task reaches this selection in the focus period</strong>Try a wider focus period. ${state.broad?"":"Broad matches are hidden. Turn them on to include tasks that refer to “industry” or “policymakers”."}</div>`; return; }
+  const LV={3:"Named directly:",2:"Same group:",1:"Broad match:"};
+  list.innerHTML=R.map(r=>{ const t=r.t; const summ=t.summary||"";
+    return `<article class="task l${r.level}" id="task-${t.id}">
+      <div class="task-top"><h4><span class="tid">${t.id}</span>${esc(t.title)}</h4>
+      <span class="when"><b>M${t.start}–M${t.end}</b> (${fmtM(t.start)} to ${fmtM(Math.min(72,t.end))})</span></div>
+      <div class="why"><span class="lvl">${LV[r.level]}</span>${r.reasons.map(x=>`<span class="t" style="--c:${x.c}">${esc(x.label)}</span>`).join("")}</div>
+      <dl class="meta">
+        <dt>Work package</dt><dd>${esc(t.wp)}</dd>
+        <dt>Stakeholders listed</dt><dd>${esc(t.stakeholders)}</dd>
+        <dt>Format</dt><dd>${esc(t.fmt)}</dd>
+        <dt>Responsible partners</dt><dd>${esc(t.lead)}</dd>
+        ${summ?`<dt>Summary</dt><dd>${esc(summ)}</dd>`:""}
+      </dl>
+      ${t.desc?`<details><summary>Full task description from the proposal</summary><p>${esc(t.desc)}</p></details>`:""}
+    </article>`; }).join("");
+}
+
+document.getElementById("tlAxis").innerHTML=[1,2,3,4,5,6].map(i=>`<span style="left:${i/6*100}%">${i*12}</span>`).join("");
+
+load();
+buildFmtMenu();
+broadEl.checked=state.broad; pf.value=state.planFrom; pt.value=state.planTo;
+update();
+</script>
+</body>
+</html>
